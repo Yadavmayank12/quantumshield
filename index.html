@@ -637,7 +637,6 @@
                 <button class="nav-btn" onclick="switchTab('standards', this)">NIST Standards 2024</button>
                 <button class="nav-btn" onclick="switchTab('risk', this)">Risk Calculator</button>
                 <button class="nav-btn" onclick="switchTab('architecture', this)">Architecture</button>
-                <button class="nav-btn" onclick="switchTab('deploy', this)">🚀 Deploy Live Free</button>
             </nav>
         </div>
     </header>
@@ -937,30 +936,6 @@
                 <div class="flow-step"><div class="step-number">4</div><h3>Auto-Refactoring</h3><p style="color:var(--text-secondary);font-size:0.85rem;">Generates quantum-safe Hybrid (X25519+ML-KEM-768) or pure NIST PQC replacement code.</p></div>
                 <div class="flow-step"><div class="step-number">5</div><h3>Migration Playbooks</h3><p style="color:var(--text-secondary);font-size:0.85rem;">Provides exact library install commands and rollout steps per language.</p></div>
                 <div class="flow-step"><div class="step-number">6</div><h3>CI/CD Guardrails</h3><p style="color:var(--text-secondary);font-size:0.85rem;">GitHub Actions &amp; pre-commit hooks block new RSA/ECC merges automatically.</p></div>
-            </div>
-        </div>
-
-        <!-- TAB 6: DEPLOY LIVE FOR FREE -->
-        <div id="tab-deploy" class="tab-content">
-            <div class="two-panel">
-                <div class="panel">
-                    <div class="panel-title">🟢 Option 1: GitHub Pages (100% Free Forever, Zero Credit Card)</div>
-                    <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:0.85rem;">
-                        Already pre-configured in <code>.github/workflows/deploy-pages.yml</code>. Push your repo to GitHub and get a live HTTPS URL in 30 seconds!
-                    </p>
-                    <div class="instruction-step"><div class="step-badge">1</div><div>Push code to GitHub: <code>git add .</code> &rarr; <code>git commit -m "Full GUI"</code> &rarr; <code>git push</code></div></div>
-                    <div class="instruction-step"><div class="step-badge">2</div><div>Open your GitHub repo &rarr; <strong>Settings</strong> &rarr; <strong>Pages</strong> &rarr; Source: select <strong>GitHub Actions</strong>.</div></div>
-                    <div class="instruction-step"><div class="step-badge">3</div><div>Your live URL goes active at <code>https://&lt;your-username&gt;.github.io/quantumshield/</code>.</div></div>
-                </div>
-                <div class="panel">
-                    <div class="panel-title">🟣 Option 2: Render.com Full Python Backend (Free Tier)</div>
-                    <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:0.85rem;">
-                        Already pre-configured with <code>render.yaml</code> and <code>Dockerfile</code> so the full Python <code>/api/scan</code> server runs live in the cloud.
-                    </p>
-                    <div class="instruction-step"><div class="step-badge">1</div><div>Push your repo to GitHub and sign in at <strong>render.com</strong> with GitHub (free, no card needed).</div></div>
-                    <div class="instruction-step"><div class="step-badge">2</div><div>Click <strong>New +</strong> &rarr; <strong>Blueprint</strong> (or <strong>Web Service</strong>) &rarr; select <code>Yadavmayank12/quantumshield</code>.</div></div>
-                    <div class="instruction-step"><div class="step-badge">3</div><div>Render detects <code>render.yaml</code> automatically (Start Command: <code>python -m quantumshield ui --host 0.0.0.0 --no-browser</code>) and deploys live!</div></div>
-                </div>
             </div>
         </div>
     </main>
