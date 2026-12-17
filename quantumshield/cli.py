@@ -41,11 +41,19 @@ def main():
     # REFACTOR subcommand
     refactor_parser = subparsers.add_parser("refactor", help="Automatically refactor vulnerable crypto code to NIST PQC")
     refactor_parser.add_argument("path", help="File or directory path to refactor")
+    refactor_parser.add_argument("--mode", choices=["hybrid", "pqc"], default="hybrid", help="Refactoring mode (hybrid or direct pqc)")
     refactor_parser.add_argument("--write", "-w", action="store_true", help="Overwrites target file(s) with refactored PQC code")
 
     # UI subcommand
-    ui_parser = subparsers.add_parser("ui", help="Launch interactive Web Dashboard UI")
-    ui_parser.add_argument("--port", type=int, default=8080, help="Port to run local web server on")
+    ui_parser = subparsers.add_parser("ui", help="Launch interactive Web Dashboard GUI")
+    ui_parser.add_argument("--port", type=int, default=None, help="Port to run web server on (defaults to PORT env or 8080)")
+    ui_parser.add_argument("--host", default="0.0.0.0", help="Host interface to bind (default 0.0.0.0)")
+    ui_parser.add_argument("--no-browser", action="store_true", help="Do not automatically open browser")
+    ui_parser.add_argument("--app", action="store_true", help="Open GUI in a standalone desktop app window")
+
+    # GUI subcommand (alias for standalone window)
+    gui_parser = subparsers.add_parser("gui", help="Launch QuantumShield in a standalone desktop GUI window")
+    gui_parser.add_argument("--port", type=int, default=None, help="Port to run web server on (defaults to PORT env or 8080)")
 
     args = parser.parse_args()
 
@@ -103,7 +111,7 @@ def main():
         total_changes = 0
         for fpath in files:
             try:
-                refactored_code, count = CodeRefactorer.refactor_file(fpath, write=args.write)
+                refactored_code, count = CodeRefactorer.refactor_file(fpath, write=args.write, mode=args.mode)
                 if count > 0:
                     total_changes += count
                     status = "WRITTEN" if args.write else "DRY-RUN (Use --write to apply)"
@@ -114,7 +122,20 @@ def main():
         print(f"\nCompleted refactoring. Total transformations: {total_changes}")
 
     elif args.command == "ui":
-        start_server(port=args.port)
+        start_server(
+            port=args.port,
+            host=args.host,
+            open_browser=not args.no_browser,
+            app_window=args.app
+        )
+
+    elif args.command == "gui":
+        start_server(
+            port=args.port,
+            host="127.0.0.1",
+            open_browser=True,
+            app_window=True
+        )
 
 if __name__ == "__main__":
     main()

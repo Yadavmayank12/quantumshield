@@ -3,39 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuantumShield - Post-Quantum Cryptography Migration & Assessment Tool</title>
+    <title>QuantumShield — Post-Quantum File Vulnerability Scanner & Auto-Fixer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0a0d14;
-            --bg-secondary: #121824;
-            --bg-card: #1a2234;
-            --bg-card-hover: #222b42;
-            --border: #2e3b56;
+            --bg-primary: #090d16;
+            --bg-secondary: #111827;
+            --bg-card: #161f33;
+            --bg-card-hover: #1e2942;
+            --border: #283550;
             --accent-cyan: #00f2fe;
             --accent-blue: #4facfe;
-            --accent-purple: #7f00ff;
-            --accent-pink: #e100ff;
-            --danger: #ff4b4b;
+            --accent-purple: #8b5cf6;
+            --danger: #ff4b5c;
             --warning: #ffb703;
             --success: #00e676;
-            --text-primary: #f0f4f8;
+            --text-primary: #f1f5f9;
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
             --font-main: 'Inter', system-ui, -apple-system, sans-serif;
             --font-code: 'Fira Code', monospace;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             background-color: var(--bg-primary);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.06), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.07), transparent 40%);
             color: var(--text-primary);
             font-family: var(--font-main);
             line-height: 1.6;
@@ -45,40 +43,38 @@
         }
 
         header {
-            background: rgba(18, 24, 36, 0.8);
-            backdrop-filter: blur(12px);
+            background: rgba(17, 24, 39, 0.88);
+            backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
-            padding: 1rem 2rem;
+            padding: 0.85rem 1.75rem;
             position: sticky;
             top: 0;
             z-index: 100;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
 
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
+        .logo-container { display: flex; align-items: center; gap: 0.75rem; }
 
         .logo-icon {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: #fff;
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.35);
         }
 
         .logo-text {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 800;
             letter-spacing: -0.5px;
             background: linear-gradient(90deg, #ffffff, var(--accent-cyan));
@@ -86,37 +82,49 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .tagline {
-            font-size: 0.8rem;
+        .tagline { font-size: 0.78rem; color: var(--text-secondary); font-weight: 500; }
+
+        .header-right { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+        .engine-pill {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.8);
             color: var(--text-secondary);
-            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
         }
+
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); }
+        .status-dot.online { background: var(--success); box-shadow: 0 0 8px var(--success); }
 
         nav {
             display: flex;
-            gap: 0.5rem;
-            background: rgba(10, 13, 20, 0.6);
+            gap: 0.35rem;
+            background: rgba(9, 13, 22, 0.7);
             padding: 0.3rem;
             border-radius: 12px;
             border: 1px solid var(--border);
+            flex-wrap: wrap;
         }
 
         .nav-btn {
             background: transparent;
             border: none;
             color: var(--text-secondary);
-            padding: 0.5rem 1.2rem;
-            font-size: 0.9rem;
+            padding: 0.45rem 0.95rem;
+            font-size: 0.85rem;
             font-weight: 600;
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
-        .nav-btn:hover {
-            color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.05);
-        }
+        .nav-btn:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); }
 
         .nav-btn.active {
             color: #fff;
@@ -126,330 +134,452 @@
 
         main {
             flex: 1;
-            padding: 2rem;
-            max-width: 1400px;
+            padding: 1.5rem 1.75rem;
+            max-width: 1460px;
             margin: 0 auto;
             width: 100%;
         }
 
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
+        .tab-content { display: none; animation: fadeIn 0.25s ease; }
+        .tab-content.active { display: block; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Banner */
-        .hero-banner {
-            background: linear-gradient(135deg, rgba(26, 34, 52, 0.8), rgba(18, 24, 36, 0.9));
+        .panel {
+            background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            position: relative;
+            border-radius: 14px;
+            padding: 1.35rem;
+        }
+
+        .panel-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .two-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .tester-layout {
+            display: grid;
+            grid-template-columns: 1.05fr 1.15fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1040px) {
+            .two-panel, .tester-layout { grid-template-columns: 1fr; }
+        }
+
+        /* Dropzone */
+        .dropzone {
+            border: 2px dashed #3b4d70;
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            background: rgba(9, 13, 22, 0.55);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 242, 254, 0.06);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.12);
+        }
+
+        .dropzone-title { font-weight: 700; font-size: 0.98rem; color: var(--text-primary); }
+        .dropzone-sub { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem; }
+
+        .sample-pills {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.9rem;
+        }
+
+        .pill-btn {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.3rem 0.68rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pill-btn:hover { border-color: var(--accent-cyan); color: #fff; }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .controls-grid { grid-template-columns: 1fr; }
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.55rem 0.75rem;
+            border-radius: 8px;
+            font-family: var(--font-main);
+            font-size: 0.86rem;
+            outline: none;
+        }
+
+        .form-control:focus { border-color: var(--accent-cyan); }
+
+        .code-container {
+            background: #060910;
+            border: 1px solid var(--border);
+            border-radius: 10px;
             overflow: hidden;
         }
 
-        .hero-banner::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(0, 242, 254, 0.15), transparent 70%);
-            pointer-events: none;
-        }
-
-        .hero-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: #fff;
-        }
-
-        .hero-subtitle {
+        .code-header {
+            background: #101727;
+            padding: 0.5rem 0.9rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-code);
+            font-size: 0.78rem;
             color: var(--text-secondary);
-            max-width: 900px;
-            font-size: 0.95rem;
+            gap: 0.5rem;
         }
 
-        /* Grid Metrics */
+        textarea.code-input {
+            width: 100%;
+            min-height: 290px;
+            background: transparent;
+            border: none;
+            color: #e2e8f0;
+            font-family: var(--font-code);
+            font-size: 0.83rem;
+            line-height: 1.5;
+            padding: 0.9rem;
+            resize: vertical;
+            outline: none;
+        }
+
+        pre.code-view {
+            padding: 0.9rem;
+            font-family: var(--font-code);
+            font-size: 0.81rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            max-height: 330px;
+            overflow-y: auto;
+            white-space: pre;
+        }
+
+        .btn-row { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.95rem; }
+
+        .btn-action {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: #fff;
+            border: none;
+            padding: 0.68rem 1.25rem;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .btn-action:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(79, 172, 254, 0.35); }
+
+        .btn-secondary {
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.95rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: border-color 0.15s ease;
+        }
+
+        .btn-secondary:hover { border-color: var(--accent-cyan); color: #fff; }
+
+        /* Badges */
+        .badge-danger { background: rgba(255, 75, 92, 0.16); color: var(--danger); border: 1px solid rgba(255, 75, 92, 0.45); padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+        .badge-warning { background: rgba(255, 183, 3, 0.16); color: var(--warning); border: 1px solid rgba(255, 183, 3, 0.45); padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+        .badge-success { background: rgba(0, 230, 118, 0.15); color: var(--success); border: 1px solid rgba(0, 230, 118, 0.4); padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+        .badge-info { background: rgba(0, 242, 254, 0.12); color: var(--accent-cyan); border: 1px solid rgba(0, 242, 254, 0.35); padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+
+        /* Result summary bar */
+        .risk-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: 10px;
+            background: rgba(9, 13, 22, 0.7);
+            border: 1px solid var(--border);
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .mini-gauge {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 4px solid var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .subtabs {
+            display: flex;
+            gap: 0.4rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.65rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .subtab-btn {
+            background: rgba(9, 13, 22, 0.6);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.4rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .subtab-btn.active {
+            background: rgba(0, 242, 254, 0.12);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .subtab-pane { display: none; }
+        .subtab-pane.active { display: block; }
+
+        .vuln-item {
+            background: rgba(9, 13, 22, 0.72);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--danger);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .vuln-item.high { border-left-color: var(--warning); }
+
+        .vuln-item-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .vuln-snippet {
+            font-family: var(--font-code);
+            font-size: 0.78rem;
+            background: #05080f;
+            padding: 0.4rem 0.65rem;
+            border-radius: 6px;
+            color: #ff9aa2;
+            margin: 0.4rem 0;
+            overflow-x: auto;
+        }
+
+        .diff-card {
+            background: rgba(9, 13, 22, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 0.65rem;
+            font-size: 0.8rem;
+        }
+
+        .diff-before {
+            font-family: var(--font-code);
+            color: #ff8a96;
+            background: rgba(255, 75, 92, 0.08);
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            margin: 0.35rem 0;
+            overflow-x: auto;
+        }
+
+        .diff-after {
+            font-family: var(--font-code);
+            color: #7dffb3;
+            background: rgba(0, 230, 118, 0.08);
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            margin: 0.35rem 0;
+            overflow-x: auto;
+        }
+
+        .instruction-step {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            background: rgba(9, 13, 22, 0.65);
+            border: 1px solid var(--border);
+            padding: 0.75rem 0.9rem;
+            border-radius: 8px;
+            margin-bottom: 0.6rem;
+            font-size: 0.86rem;
+        }
+
+        .step-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: #05080f;
+            font-weight: 800;
+            font-size: 0.76rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Overview / Risk / Standards / Arch helpers */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(22, 31, 51, 0.92), rgba(14, 20, 34, 0.95));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title { font-size: 1.65rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .hero-subtitle { color: var(--text-secondary); font-size: 0.95rem; max-width: 900px; }
+
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         .metric-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            padding: 1.15rem;
         }
 
-        .metric-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-blue);
-        }
+        .metric-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .metric-value { font-size: 1.35rem; font-weight: 800; margin-bottom: 0.35rem; }
+        .metric-footer { font-size: 0.78rem; color: var(--text-muted); }
 
-        .metric-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .metric-value {
-            font-size: 2rem;
-            font-weight: 800;
-            margin: 0.5rem 0;
-            color: var(--text-primary);
-        }
-
-        .metric-footer {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        .badge-danger { color: var(--danger); background: rgba(255, 75, 75, 0.15); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
-        .badge-warning { color: var(--warning); background: rgba(255, 183, 3, 0.15); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
-        .badge-success { color: var(--success); background: rgba(0, 230, 118, 0.15); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
-
-        /* Panels Layout */
-        .two-panel {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-        }
-
-        @media (max-width: 1024px) {
-            .two-panel { grid-template-columns: 1fr; }
-        }
-
-        .panel {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.5rem;
-        }
-
-        .panel-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        /* Scanner & Editor UI */
-        .code-container {
-            position: relative;
-            background: #0d1117;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-family: var(--font-code);
-            font-size: 0.85rem;
-            overflow: hidden;
-        }
-
-        .code-header {
-            background: #161b22;
-            padding: 0.5rem 1rem;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-        }
-
-        textarea.code-input {
-            width: 100%;
-            height: 320px;
-            background: transparent;
-            color: #e6edf3;
-            border: none;
-            padding: 1rem;
-            font-family: var(--font-code);
-            font-size: 0.85rem;
-            resize: none;
-            outline: none;
-            line-height: 1.5;
-        }
-
-        .btn-action {
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-            color: #000;
-            font-weight: 700;
-            padding: 0.6rem 1.4rem;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-action:hover {
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
-            transform: translateY(-1px);
-        }
-
-        .results-box {
-            margin-top: 1rem;
-            background: rgba(10, 13, 20, 0.6);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1rem;
-            max-height: 250px;
-            overflow-y: auto;
-        }
-
-        .vuln-item {
-            background: rgba(255, 75, 75, 0.08);
-            border-left: 4px solid var(--danger);
-            padding: 0.75rem;
-            border-radius: 4px;
-            margin-bottom: 0.5rem;
-            font-size: 0.85rem;
-        }
-
-        .vuln-item.medium {
-            background: rgba(255, 183, 3, 0.08);
-            border-left-color: var(--warning);
-        }
-
-        .vuln-item-title {
-            font-weight: 700;
-            color: #fff;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .vuln-item-desc {
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            margin-top: 0.25rem;
-        }
-
-        /* Standards Table */
-        table.standards-table {
+        .standards-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.88rem;
-            margin-top: 1rem;
-        }
-
-        table.standards-table th {
-            background: #161b22;
-            color: var(--text-secondary);
-            font-weight: 600;
-            text-align: left;
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        table.standards-table td {
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid rgba(46, 59, 86, 0.5);
-            color: var(--text-primary);
-        }
-
-        table.standards-table tr:hover {
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        /* Form Controls */
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            margin-bottom: 0.4rem;
-        }
-
-        .form-control {
-            width: 100%;
-            background: #0d1117;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.6rem 0.8rem;
-            color: var(--text-primary);
-            font-family: var(--font-main);
-            font-size: 0.9rem;
-            outline: none;
         }
 
-        .form-control:focus {
-            border-color: var(--accent-blue);
+        .standards-table th, .standards-table td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.86rem;
         }
 
-        /* Score Display */
+        .standards-table th { background: #0f1626; color: var(--text-secondary); font-weight: 700; }
+
         .score-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             text-align: center;
-            padding: 1.5rem;
-            background: rgba(10, 13, 20, 0.6);
+            padding: 1.5rem 1rem;
+            background: rgba(9, 13, 22, 0.55);
             border-radius: 12px;
             border: 1px solid var(--border);
         }
 
         .score-circle {
-            width: 110px;
-            height: 110px;
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
-            margin: 0 auto 1rem;
+            border: 6px solid var(--danger);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.2rem;
+            font-size: 2.35rem;
             font-weight: 800;
-            box-shadow: 0 0 20px rgba(255, 75, 75, 0.3);
-            border: 4px solid var(--danger);
-            color: var(--danger);
+            margin-bottom: 0.85rem;
         }
 
-        /* Flow Diagram Cards */
         .flow-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1rem;
         }
 
         .flow-step {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 1.5rem;
-            position: relative;
+            padding: 1.2rem;
         }
 
         .step-number {
             width: 28px;
             height: 28px;
-            background: var(--accent-blue);
+            background: var(--accent-cyan);
             color: #000;
             font-weight: 800;
             border-radius: 50%;
@@ -457,25 +587,30 @@
             align-items: center;
             justify-content: center;
             font-size: 0.85rem;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.65rem;
         }
 
-        .step-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .step-desc {
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #111b2e;
+            border: 1px solid var(--accent-cyan);
+            color: #fff;
+            padding: 0.7rem 1.1rem;
+            border-radius: 10px;
             font-size: 0.85rem;
-            color: var(--text-secondary);
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+            display: none;
+            z-index: 999;
         }
 
         footer {
             border-top: 1px solid var(--border);
-            padding: 1.5rem 2rem;
+            padding: 1.1rem 1.75rem;
             text-align: center;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
             margin-top: auto;
         }
@@ -488,666 +623,821 @@
             <div class="logo-icon">QS</div>
             <div>
                 <div class="logo-text">QuantumShield</div>
-                <div class="tagline">Post-Quantum Cryptography Migration Architecture & Toolkit</div>
+                <div class="tagline">Post-Quantum Vulnerability Scanner, Auto-Fixer &amp; CBOM Studio</div>
             </div>
         </div>
-        <nav>
-            <button class="nav-btn active" onclick="switchTab('overview')">Overview</button>
-            <button class="nav-btn" onclick="switchTab('standards')">NIST Standards 2024</button>
-            <button class="nav-btn" onclick="switchTab('scanner')">Crypto Discovery & CBOM</button>
-            <button class="nav-btn" onclick="switchTab('refactor')">AST Code Rewriter</button>
-            <button class="nav-btn" onclick="switchTab('risk')">Risk Calculator</button>
-            <button class="nav-btn" onclick="switchTab('architecture')">System Architecture</button>
-        </nav>
+        <div class="header-right">
+            <div class="engine-pill" id="engine-status-pill" title="Checks whether the Python API backend is running">
+                <span class="status-dot" id="engine-dot"></span>
+                <span id="engine-label">Checking Engine...</span>
+            </div>
+            <nav>
+                <button class="nav-btn active" onclick="switchTab('tester', this)">🧪 File Vulnerability Tester</button>
+                <button class="nav-btn" onclick="switchTab('overview', this)">Overview</button>
+                <button class="nav-btn" onclick="switchTab('standards', this)">NIST Standards 2024</button>
+                <button class="nav-btn" onclick="switchTab('risk', this)">Risk Calculator</button>
+                <button class="nav-btn" onclick="switchTab('architecture', this)">Architecture</button>
+                <button class="nav-btn" onclick="switchTab('deploy', this)">🚀 Deploy Live Free</button>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <!-- TAB 1: OVERVIEW -->
-        <div id="tab-overview" class="tab-content active">
+        <!-- TAB 1 (DEFAULT): FULL FILE VULNERABILITY TESTER & AUTO-FIXER WINDOW -->
+        <div id="tab-tester" class="tab-content active">
+            <div class="tester-layout">
+                <!-- LEFT: FILE UPLOAD / EDITOR WINDOW -->
+                <div class="panel">
+                    <div class="panel-title">
+                        <span>📂 File Vulnerability Testing Window</span>
+                        <span class="badge-info">Java • Go • Python • JS/TS • C/C++ • Rust • PEM</span>
+                    </div>
+
+                    <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
+                        <input type="file" id="file-input" style="display:none"
+                               accept=".py,.java,.go,.js,.ts,.mjs,.cjs,.c,.cpp,.cc,.h,.hpp,.rs,.pem,.crt,.key,.txt"
+                               onchange="handleFileSelect(event)">
+                        <div class="dropzone-title">Drag &amp; Drop a File Here or Click to Browse</div>
+                        <div class="dropzone-sub" id="uploaded-file-info">Test any source file or certificate for RSA, ECDSA, ECDH &amp; Diffie-Hellman vulnerabilities</div>
+                    </div>
+
+                    <div class="sample-pills">
+                        <span style="font-size:0.76rem;color:var(--text-muted);align-self:center;margin-right:0.2rem;">Quick Samples:</span>
+                        <button class="pill-btn" onclick="loadSample('java')">Java RSA</button>
+                        <button class="pill-btn" onclick="loadSample('go')">Go ECDSA P-256</button>
+                        <button class="pill-btn" onclick="loadSample('python')">Python RSA/ECDSA</button>
+                        <button class="pill-btn" onclick="loadSample('js')">Node.js Crypto</button>
+                        <button class="pill-btn" onclick="loadSample('cpp')">C++ OpenSSL</button>
+                        <button class="pill-btn" onclick="loadSample('pem')">PEM Cert</button>
+                    </div>
+
+                    <div class="controls-grid">
+                        <div class="form-group">
+                            <label>File Name (sets language rules)</label>
+                            <input type="text" id="test-filename" class="form-control" value="PaymentProcessor.java">
+                        </div>
+                        <div class="form-group">
+                            <label>Fix / Migration Mode</label>
+                            <select id="test-mode" class="form-control">
+                                <option value="hybrid">Hybrid Mode (X25519 + ML-KEM-768) [Recommended]</option>
+                                <option value="pqc">Direct NIST PQC (ML-KEM-768 / ML-DSA-65)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Network Exposure</label>
+                            <select id="test-exposure" class="form-control">
+                                <option value="public">Public Internet Edge</option>
+                                <option value="internal">Internal VPC / Microservice</option>
+                                <option value="offline">Offline / Air-gapped</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Data Retention (HNDL Window)</label>
+                            <select id="test-retention" class="form-control">
+                                <option value="10+">10+ Years (High HNDL Risk)</option>
+                                <option value="5-10">5 - 10 Years</option>
+                                <option value="1-5">1 - 5 Years</option>
+                                <option value="<1">&lt; 1 Year</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span id="editor-header-name">PaymentProcessor.java</span>
+                            <span id="editor-line-count">0 lines</span>
+                        </div>
+                        <textarea id="code-editor" class="code-input" spellcheck="false" oninput="updateLineCount()"></textarea>
+                    </div>
+
+                    <div class="btn-row">
+                        <button class="btn-action" onclick="scanUploadedFile()">🔍 Scan File &amp; Generate Fixed Code</button>
+                        <button class="btn-secondary" onclick="clearEditor()">🧹 Clear</button>
+                    </div>
+                </div>
+
+                <!-- RIGHT: RESULTS, FIXED CODE, INSTRUCTIONS & CBOM -->
+                <div class="panel">
+                    <div class="panel-title">
+                        <span>🛡️ Vulnerability Report, Fixed Code &amp; Instructions</span>
+                        <span id="result-status-badge" class="badge-info">Ready to Scan</span>
+                    </div>
+
+                    <div class="risk-banner" id="result-risk-banner">
+                        <div style="display:flex;align-items:center;gap:0.9rem;">
+                            <div class="mini-gauge" id="mini-score-gauge" style="border-color:var(--border);color:var(--text-secondary);">--</div>
+                            <div>
+                                <div style="font-weight:800;font-size:0.98rem;" id="result-risk-title">Upload or paste a file to test</div>
+                                <div style="font-size:0.8rem;color:var(--text-secondary);" id="result-risk-desc">QuantumShield checks against 14 multi-language NIST PQC discovery rules.</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <button class="btn-secondary" onclick="downloadFixedFile()">⬇️ Download Fixed File</button>
+                            <button class="btn-secondary" onclick="downloadCBOM()">📥 Export CBOM JSON</button>
+                        </div>
+                    </div>
+
+                    <div class="subtabs">
+                        <button class="subtab-btn active" onclick="switchSubTab('vulns', this)">🚨 Vulnerabilities (<span id="count-vulns">0</span>)</button>
+                        <button class="subtab-btn" onclick="switchSubTab('fixed', this)">✅ Fixed Code (<span id="count-fixes">0</span>)</button>
+                        <button class="subtab-btn" onclick="switchSubTab('instructions', this)">📋 Fix Instructions</button>
+                        <button class="subtab-btn" onclick="switchSubTab('cbom', this)">📜 CBOM JSON</button>
+                    </div>
+
+                    <!-- SUBTAB 1: VULNERABILITIES -->
+                    <div id="subtab-vulns" class="subtab-pane active">
+                        <div id="vulns-list" style="max-height:540px;overflow-y:auto;">
+                            <div style="text-align:center;color:var(--text-muted);padding:2.5rem 1rem;">
+                                Click <strong>"🔍 Scan File &amp; Generate Fixed Code"</strong> to inspect the file.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUBTAB 2: FIXED CODE + DIFF -->
+                    <div id="subtab-fixed" class="subtab-pane">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;gap:0.5rem;">
+                            <span style="font-size:0.82rem;color:var(--text-secondary);" id="fixed-summary">Auto-refactored quantum-safe version of your file:</span>
+                            <div style="display:flex;gap:0.5rem;">
+                                <button class="btn-secondary" onclick="copyFixedCode()">📋 Copy Fixed Code</button>
+                                <button class="btn-secondary" onclick="downloadFixedFile()">⬇️ Download Fixed File</button>
+                            </div>
+                        </div>
+
+                        <div class="code-container" style="margin-bottom:1rem;">
+                            <div class="code-header">
+                                <span id="fixed-filename-label">fixed_PaymentProcessor.java</span>
+                                <span class="badge-success">Quantum-Safe Output</span>
+                            </div>
+                            <pre class="code-view" id="fixed-code-output" style="color:#86efac;">Run a scan to generate the fixed code.</pre>
+                        </div>
+
+                        <div style="font-size:0.85rem;font-weight:700;margin-bottom:0.5rem;color:var(--accent-cyan);">🔄 Line-by-Line Changes Applied</div>
+                        <div id="applied-diffs-list" style="max-height:220px;overflow-y:auto;"></div>
+                    </div>
+
+                    <!-- SUBTAB 3: MIGRATION INSTRUCTIONS -->
+                    <div id="subtab-instructions" class="subtab-pane">
+                        <div id="instructions-container" style="max-height:540px;overflow-y:auto;">
+                            <div style="text-align:center;color:var(--text-muted);padding:2.5rem 1rem;">
+                                Step-by-step migration instructions &amp; required packages will appear here after scanning.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUBTAB 4: CYCLONEDX CBOM -->
+                    <div id="subtab-cbom" class="subtab-pane">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+                            <span style="font-size:0.82rem;color:var(--text-secondary);">CycloneDX 1.6 Cryptographic Bill of Materials</span>
+                            <button class="btn-secondary" onclick="downloadCBOM()">📥 Download cbom.json</button>
+                        </div>
+                        <div class="code-container">
+                            <pre class="code-view" id="cbom-preview" style="color:#93c5fd;">Run a scan to generate CycloneDX 1.6 JSON.</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: OVERVIEW -->
+        <div id="tab-overview" class="tab-content">
             <div class="hero-banner">
-                <div class="hero-title">Preparing Infrastructure for the Quantum Era</div>
+                <div class="hero-title">Preparing Infrastructure for the Post-Quantum Era</div>
                 <div class="hero-subtitle">
-                    In August 2024, NIST released the finalized Post-Quantum Cryptography standards: 
-                    <strong>FIPS 203 (ML-KEM)</strong>, <strong>FIPS 204 (ML-DSA)</strong>, and <strong>FIPS 205 (SLH-DSA)</strong>. 
-                    QuantumShield is an end-to-end open-source toolkit designed to discover, risk-score, refactor, and continuously monitor quantum-vulnerable cryptography across codebases and infrastructure.
+                    In August 2024, NIST finalized <strong>FIPS 203 (ML-KEM)</strong>, <strong>FIPS 204 (ML-DSA)</strong>, and <strong>FIPS 205 (SLH-DSA)</strong>.
+                    QuantumShield discovers quantum-vulnerable RSA/ECC/DH usages in source files, scores Harvest-Now-Decrypt-Later (HNDL) risk, auto-refactors legacy code, and enforces CI/CD guardrails.
                 </div>
             </div>
 
             <div class="metrics-grid">
                 <div class="metric-card">
-                    <div class="metric-header">
-                        <span>Harvest Now Decrypt Later</span>
-                        <span class="badge-danger">CRITICAL THREAT</span>
-                    </div>
-                    <div class="metric-value">Active Now</div>
-                    <div class="metric-footer">Adversaries are storing encrypted TLS/SSH traffic today for future decryption.</div>
+                    <div class="metric-header"><span>Harvest Now Decrypt Later</span><span class="badge-danger">ACTIVE THREAT</span></div>
+                    <div class="metric-value">Store &amp; Crack</div>
+                    <div class="metric-footer">Adversaries record encrypted TLS/VPN traffic today to decrypt with future quantum computers.</div>
                 </div>
-
                 <div class="metric-card">
-                    <div class="metric-header">
-                        <span>NIST Standard Release</span>
-                        <span class="badge-success">FINALIZED (AUG 2024)</span>
-                    </div>
-                    <div class="metric-value">FIPS 203/204/205</div>
-                    <div class="metric-footer">Official replacement algorithms for RSA, ECDH, and ECDSA.</div>
+                    <div class="metric-header"><span>NIST Standards</span><span class="badge-success">AUG 2024</span></div>
+                    <div class="metric-value">FIPS 203 / 204 / 205</div>
+                    <div class="metric-footer">Official lattice &amp; hash-based replacements for RSA, ECDH, and ECDSA.</div>
                 </div>
-
                 <div class="metric-card">
-                    <div class="metric-header">
-                        <span>CNSA 2.0 Deadline</span>
-                        <span class="badge-warning">2025 - 2030</span>
-                    </div>
+                    <div class="metric-header"><span>NSA CNSA 2.0</span><span class="badge-warning">2025 – 2030</span></div>
                     <div class="metric-value">Mandatory PQC</div>
-                    <div class="metric-footer">US NSA timeline mandates PQC adoption across software & firmware.</div>
+                    <div class="metric-footer">Phased migration deadline across enterprise software, firmware, and PKI.</div>
                 </div>
-
                 <div class="metric-card">
-                    <div class="metric-header">
-                        <span>Vulnerable Algorithms</span>
-                        <span class="badge-danger">DEPRECATED</span>
-                    </div>
+                    <div class="metric-header"><span>Broken Primitives</span><span class="badge-danger">SHOR'S ALGO</span></div>
                     <div class="metric-value">RSA / ECC / DH</div>
-                    <div class="metric-footer">Shor's algorithm breaks discrete log & prime factorization in polynomial time.</div>
+                    <div class="metric-footer">Integer factorization and discrete log collapse in polynomial time on a CRQC.</div>
                 </div>
             </div>
 
             <div class="two-panel">
                 <div class="panel">
-                    <div class="panel-title">⚡ Why Traditional Crypto breaks under Shor's Algorithm</div>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
-                        Quantum computers operating on $N$ qubits can run Shor's algorithm to calculate discrete logarithms and factor large integers in $O((\log N)^3)$ time. This renders RSA (2048/4096), Diffie-Hellman, ECDSA, and ECDH insecure once a Cryptographically Relevant Quantum Computer (CRQC) exists (~10,000+ logical qubits).
+                    <div class="panel-title">⚡ Why Classical Public-Key Crypto Fails</div>
+                    <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:0.85rem;">
+                        Quantum computers executing Shor's algorithm solve integer factorization and elliptic curve discrete logarithms in <code>O((log N)<sup>3</sup>)</code> time, completely breaking RSA-2048/4096, ECDSA P-256, ECDH, and Diffie-Hellman.
                     </p>
-                    <div style="background: rgba(10, 13, 20, 0.6); padding: 1rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.85rem;">
-                        <ul style="padding-left: 1.2rem; color: var(--text-primary);">
-                            <li style="margin-bottom: 0.4rem;"><strong>Asymmetric Crypto (RSA, ECDH, ECDSA):</strong> Broken completely. Must migrate to Lattice or Hash-based schemes.</li>
-                            <li style="margin-bottom: 0.4rem;"><strong>Symmetric Crypto (AES-256, SHA-256):</strong> Weakened by Grover's algorithm (reduces security bits from $b$ to $b/2$). AES-256 retains 128-bit quantum security, which remains safe!</li>
-                        </ul>
-                    </div>
+                    <ul style="padding-left:1.25rem;color:var(--text-secondary);font-size:0.86rem;">
+                        <li style="margin-bottom:0.4rem;"><strong style="color:#fff;">Asymmetric Crypto (RSA, ECC, DH):</strong> 0-bit quantum security once CRQC arrives — must migrate to ML-KEM / ML-DSA.</li>
+                        <li><strong style="color:#fff;">Symmetric Crypto (AES-256, SHA-384):</strong> Grover's algorithm halves security bits (<i>b</i> &rarr; <i>b</i>/2), so AES-256 retains 128-bit quantum safety.</li>
+                    </ul>
                 </div>
-
                 <div class="panel">
-                    <div class="panel-title">🛡️ QuantumShield Core Modules</div>
-                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        <div style="background: var(--bg-primary); padding: 0.75rem 1rem; border-radius: 8px; border-left: 3px solid var(--accent-cyan);">
-                            <strong style="color: #fff; font-size: 0.9rem;">1. Crypto Discovery Engine & CBOM</strong>
-                            <p style="font-size: 0.8rem; color: var(--text-secondary);">Scans source code, binaries, X.509 certs, and TLS configs to output a Cryptographic Bill of Materials.</p>
-                        </div>
-                        <div style="background: var(--bg-primary); padding: 0.75rem 1rem; border-radius: 8px; border-left: 3px solid var(--accent-blue);">
-                            <strong style="color: #fff; font-size: 0.9rem;">2. Risk Scoring & Prioritization Matrix</strong>
-                            <p style="font-size: 0.8rem; color: var(--text-secondary);">Evaluates findings based on network exposure, data retention shelf-life, and regulatory compliance.</p>
-                        </div>
-                        <div style="background: var(--bg-primary); padding: 0.75rem 1rem; border-radius: 8px; border-left: 3px solid var(--accent-purple);">
-                            <strong style="color: #fff; font-size: 0.9rem;">3. Automated AST Code Refactoring</strong>
-                            <p style="font-size: 0.8rem; color: var(--text-secondary);">Rewrites legacy cryptographic API invocations to quantum-safe / hybrid primitives directly in git diffs.</p>
-                        </div>
-                    </div>
+                    <div class="panel-title">🛡️ Core Toolkit Capabilities</div>
+                    <div class="instruction-step"><div class="step-badge">1</div><div><strong>Multi-Language Discovery &amp; CBOM:</strong> Detects RSA, ECDSA, ECDH, DH, and PEM keys across Java, Go, Python, JS/TS, C/C++, and Rust.</div></div>
+                    <div class="instruction-step"><div class="step-badge">2</div><div><strong>Automated Fix &amp; Instructions:</strong> Rewrites vulnerable API calls to Hybrid or Pure NIST PQC with dependency install guides.</div></div>
+                    <div class="instruction-step"><div class="step-badge">3</div><div><strong>GitHub Actions CI/CD Guardrail:</strong> Blocks Pull Requests that introduce new CRITICAL quantum-vulnerable crypto.</div></div>
                 </div>
             </div>
         </div>
 
-        <!-- TAB 2: NIST STANDARDS 2024 -->
+        <!-- TAB 3: NIST STANDARDS -->
         <div id="tab-standards" class="tab-content">
-            <div class="panel" style="margin-bottom: 1.5rem;">
-                <div class="panel-title">🏛️ NIST Post-Quantum Cryptography Standards (Finalized August 2024)</div>
-                <p style="color: var(--text-secondary); font-size: 0.9rem;">
-                    NIST officially published FIPS 203, FIPS 204, and FIPS 205 on August 14, 2024. Organizations are advised to immediately begin migrating general-purpose encryption and signing infrastructure.
-                </p>
+            <div class="panel" style="margin-bottom:1.25rem;">
+                <div class="panel-title">🏛️ NIST Post-Quantum Cryptography Standards (2024)</div>
+                <p style="color:var(--text-secondary);font-size:0.9rem;">Reference mapping used by QuantumShield's Migration Recommender and Code Refactorer.</p>
             </div>
-
             <table class="standards-table">
                 <thead>
                     <tr>
-                        <th>NIST Standard</th>
+                        <th>Standard</th>
                         <th>Algorithm</th>
-                        <th>Primary Use Case</th>
-                        <th>Underlying Math Problem</th>
+                        <th>Use Case</th>
+                        <th>Math Hardness</th>
                         <th>Replaces</th>
-                        <th>Performance Note</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td><strong style="color: var(--accent-cyan);">FIPS 203</strong></td>
-                        <td><strong>ML-KEM</strong><br><span style="font-size: 0.75rem; color: var(--text-muted);">(CRYSTALS-Kyber)</span></td>
-                        <td>Key Encapsulation (KEM) / General Encryption</td>
-                        <td>Module Learning With Errors (MLWE) on Lattices</td>
-                        <td>RSA Key Exchange, ECDH, DH</td>
-                        <td>Fast execution; PubKey: 1,184 bytes (ML-KEM-768).</td>
-                    </tr>
-                    <tr>
-                        <td><strong style="color: var(--accent-blue);">FIPS 204</strong></td>
-                        <td><strong>ML-DSA</strong><br><span style="font-size: 0.75rem; color: var(--text-muted);">(CRYSTALS-Dilithium)</span></td>
-                        <td>Digital Signatures / Authentication</td>
-                        <td>Module Learning With Errors & Short Integer Solution</td>
-                        <td>RSA-PSS, RSA-PKCS#1 v1.5, ECDSA</td>
-                        <td>Primary signature standard; PubKey: 1,952 bytes; Sig: 3,293 bytes.</td>
-                    </tr>
-                    <tr>
-                        <td><strong style="color: var(--accent-purple);">FIPS 205</strong></td>
-                        <td><strong>SLH-DSA</strong><br><span style="font-size: 0.75rem; color: var(--text-muted);">(SPHINCS+)</span></td>
-                        <td>Stateful/Stateless Hash-based Signatures</td>
-                        <td>Security of Cryptographic Hash Functions (SHA2/SHAKE)</td>
-                        <td>ECDSA / RSA Backup</td>
-                        <td>Highly conservative security (non-lattice); larger signatures (~7-40 KB).</td>
-                    </tr>
-                    <tr>
-                        <td><strong style="color: var(--warning);">FIPS 206</strong><br><span style="font-size:0.75rem; color: var(--text-muted);">(Upcoming)</span></td>
-                        <td><strong>FN-DSA</strong><br><span style="font-size: 0.75rem; color: var(--text-muted);">(Falcon)</span></td>
-                        <td>Compact Digital Signatures</td>
-                        <td>NTRU Lattices over FFT</td>
-                        <td>ECDSA in constrained environments</td>
-                        <td>Extremely small signatures (~666 bytes); requires complex floating-point math.</td>
-                    </tr>
+                    <tr><td><strong style="color:var(--accent-cyan);">FIPS 203</strong></td><td><strong>ML-KEM</strong> (Kyber)</td><td>Key Encapsulation / Encryption</td><td>Module Learning With Errors (MLWE)</td><td>RSA Key Exchange, ECDH, DH</td></tr>
+                    <tr><td><strong style="color:var(--accent-blue);">FIPS 204</strong></td><td><strong>ML-DSA</strong> (Dilithium)</td><td>Digital Signatures</td><td>Module Lattice MLWE + SIS</td><td>RSA-PSS, PKCS1v15, ECDSA</td></tr>
+                    <tr><td><strong style="color:var(--accent-purple);">FIPS 205</strong></td><td><strong>SLH-DSA</strong> (SPHINCS+)</td><td>Stateless Hash Signatures</td><td>SHA-2 / SHAKE Hash Security</td><td>Conservative Signature Backup</td></tr>
+                    <tr><td><strong style="color:var(--warning);">FIPS 206 (Draft)</strong></td><td><strong>FN-DSA</strong> (Falcon)</td><td>Compact Signatures</td><td>NTRU Lattices</td><td>Constrained ECDSA</td></tr>
                 </tbody>
             </table>
-
-            <div class="two-panel" style="margin-top: 1.5rem;">
-                <div class="panel">
-                    <div class="panel-title">⚖️ Hybrid Cryptography (Transition Period Strategy)</div>
-                    <p style="color: var(--text-secondary); font-size: 0.88rem;">
-                        During the multi-year transition, dual-classical/PQC hybrid schemes (e.g. <code>X25519 + ML-KEM-768</code>) are strongly recommended by IETF and NSA. 
-                        If the new PQC algorithm contains an undiscovered mathematical flaw, the security degrades gracefully to classical ECDH strength.
-                    </p>
-                </div>
-                <div class="panel">
-                    <div class="panel-title">📏 Key & Signature Size Comparison</div>
-                    <div style="font-size: 0.85rem; color: var(--text-secondary);">
-                        <div style="display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid var(--border);">
-                            <span>RSA-2048 Public Key:</span> <span>256 Bytes</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid var(--border);">
-                            <span>ECC P-256 Public Key:</span> <span>64 Bytes</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid var(--border); color: var(--accent-cyan); font-weight: 600;">
-                            <span>ML-KEM-768 Public Key:</span> <span>1,184 Bytes (~18x ECC)</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; padding: 0.3rem 0; color: var(--accent-blue); font-weight: 600;">
-                            <span>ML-DSA-6528 Signature:</span> <span>3,293 Bytes (~50x ECDSA)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
 
-        <!-- TAB 3: DISCOVERY ENGINE & CBOM -->
-        <div id="tab-scanner" class="tab-content">
-            <div class="two-panel">
-                <div class="panel">
-                    <div class="panel-title">🔍 Codebase & Asset Scanner</div>
-                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.8rem;">
-                        Select a sample project or paste source code to simulate QuantumShield's AST & pattern scanning engine.
-                    </p>
-
-                    <div class="form-group">
-                        <label>Select Sample Code Template:</label>
-                        <select id="sample-select" class="form-control" onchange="loadSampleCode()">
-                            <option value="java">Java Backend (JCE / KeyPairGenerator / RSA)</option>
-                            <option value="go">Go Microservice (crypto/tls / ECDSA)</option>
-                            <option value="python">Python FastAPI (cryptography / Hazmat RSA)</option>
-                        </select>
-                    </div>
-
-                    <div class="code-container">
-                        <div class="code-header">
-                            <span id="code-filename">PaymentProcessor.java</span>
-                            <span>UTF-8</span>
-                        </div>
-                        <textarea id="code-editor" class="code-input" spellcheck="false"></textarea>
-                    </div>
-
-                    <div style="margin-top: 1rem; display: flex; gap: 1rem;">
-                        <button class="btn-action" onclick="runCryptoScan()">🚀 Scan Code & Generate CBOM</button>
-                    </div>
-                </div>
-
-                <div class="panel">
-                    <div class="panel-title">📊 Cryptographic Bill of Materials (CBOM) Findings</div>
-                    <div id="scan-summary" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.8rem;">
-                        Click "Scan Code" to analyze cryptographic primitives.
-                    </div>
-
-                    <div id="findings-container" class="results-box">
-                        <div style="color: var(--text-muted); text-align: center; padding: 2rem;">No scan performed yet.</div>
-                    </div>
-
-                    <div style="margin-top: 1rem;">
-                        <button class="btn-action" style="background: transparent; border: 1px solid var(--border); color: var(--text-primary);" onclick="exportCBOM()">
-                            📥 Export CycloneDX 1.6 CBOM (JSON)
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 4: AST CODE REWRITER -->
-        <div id="tab-refactor" class="tab-content">
-            <div class="panel" style="margin-bottom: 1.5rem;">
-                <div class="panel-title">🛠️ Automated AST Code Refactoring Engine</div>
-                <p style="color: var(--text-secondary); font-size: 0.88rem;">
-                    QuantumShield performs Abstract Syntax Tree (AST) mutations to replace legacy cryptographic API calls with NIST-compliant PQC wrappers or hybrid primitives.
-                </p>
-                <div style="margin-top: 1rem; display: flex; gap: 1rem; align-items: center;">
-                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Refactoring Mode:</label>
-                    <select id="refactor-mode" class="form-control" style="width: auto;" onchange="updateRefactorOutput()">
-                        <option value="hybrid">Hybrid Mode (ECDH + ML-KEM-768) [RECOMMENDED]</option>
-                        <option value="pqc">Direct PQC Mode (ML-KEM-768 / ML-DSA-6528)</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="two-panel">
-                <div class="panel">
-                    <div class="panel-title" style="color: var(--danger);">❌ Vulnerable Legacy Code</div>
-                    <div class="code-container">
-                        <div class="code-header"><span>LegacyCryptoService.java</span></div>
-                        <pre id="legacy-code-view" style="padding: 1rem; color: #ff8080; font-family: var(--font-code); font-size: 0.85rem; white-space: pre-wrap;"></pre>
-                    </div>
-                </div>
-
-                <div class="panel">
-                    <div class="panel-title" style="color: var(--success);">✅ QuantumShield Refactored Code</div>
-                    <div class="code-container">
-                        <div class="code-header"><span>QuantumSafeCryptoService.java</span></div>
-                        <pre id="refactored-code-view" style="padding: 1rem; color: #80ffaa; font-family: var(--font-code); font-size: 0.85rem; white-space: pre-wrap;"></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 5: RISK CALCULATOR -->
+        <!-- TAB 4: RISK CALCULATOR -->
         <div id="tab-risk" class="tab-content">
             <div class="two-panel">
                 <div class="panel">
-                    <div class="panel-title">🧮 Asset Risk Scoring Engine</div>
-                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.2rem;">
-                        QuantumShield calculates Quantum Vulnerability Risk Scores using factors like exposure, data shelf-life, algorithm type, and regulatory impact.
-                    </p>
-
-                    <div class="form-group">
-                        <label>Vulnerable Algorithm Used:</label>
+                    <div class="panel-title">🧮 HNDL Risk Calculator</div>
+                    <div class="form-group" style="margin-bottom:0.85rem;">
+                        <label>Algorithm</label>
                         <select id="risk-alg" class="form-control" onchange="calcRiskScore()">
-                            <option value="10">RSA-2048 (Broken by Shor's algorithm)</option>
-                            <option value="9">ECDH / ECDSA P-256 (Broken by Shor's algorithm)</option>
-                            <option value="7">RSA-4096 (Broken by Shor's algorithm)</option>
-                            <option value="2">AES-128 (Slightly degraded by Grover's)</option>
-                            <option value="0">AES-256 / SHA-384 (Quantum Safe)</option>
+                            <option value="10">RSA-2048 (Broken by Shor's)</option>
+                            <option value="10">ECDSA / ECDH P-256 (Broken by Shor's)</option>
+                            <option value="7">Diffie-Hellman / Classical TLS</option>
+                            <option value="2">AES-128 (Grover weakened)</option>
+                            <option value="0">AES-256 / ML-KEM-768 (Quantum Safe)</option>
                         </select>
                     </div>
-
-                    <div class="form-group">
-                        <label>Data Retention / Shelf-Life (Years):</label>
+                    <div class="form-group" style="margin-bottom:0.85rem;">
+                        <label>Data Retention Shelf-Life</label>
                         <select id="risk-retention" class="form-control" onchange="calcRiskScore()">
-                            <option value="10">10+ Years (e.g. Health Records, Financials, Government secrets - High HNDL risk)</option>
-                            <option value="7">5 - 10 Years (e.g. User Credentials, Corporate Contracts)</option>
-                            <option value="4">1 - 5 Years (e.g. Session tokens, Transient Data)</option>
-                            <option value="1">&lt; 1 Year (Short-lived operational telemetry)</option>
+                            <option value="10">10+ Years (Financial, Health, Secrets)</option>
+                            <option value="7">5 - 10 Years</option>
+                            <option value="4">1 - 5 Years</option>
+                            <option value="1">&lt; 1 Year</option>
                         </select>
                     </div>
-
-                    <div class="form-group">
-                        <label>Network Exposure:</label>
+                    <div class="form-group" style="margin-bottom:0.85rem;">
+                        <label>Network Exposure</label>
                         <select id="risk-exposure" class="form-control" onchange="calcRiskScore()">
-                            <option value="10">Public Internet Edge (TLS Endpoint, API Gateway, VPN)</option>
-                            <option value="6">Internal VPC / Microservice Mesh</option>
-                            <option value="3">Isolated Offline Database / HSM</option>
+                            <option value="10">Public Internet Edge</option>
+                            <option value="6">Internal VPC / Mesh</option>
+                            <option value="2">Offline / Air-gapped</option>
                         </select>
                     </div>
-
                     <div class="form-group">
-                        <label>Regulatory Mandate:</label>
+                        <label>Compliance Mandate</label>
                         <select id="risk-compliance" class="form-control" onchange="calcRiskScore()">
-                            <option value="10">CNSA 2.0 / NIST Mandatory / FedRAMP</option>
+                            <option value="10">CNSA 2.0 / NIST / FedRAMP</option>
                             <option value="7">PCI-DSS 4.0 / HIPAA / GDPR</option>
-                            <option value="3">Internal Policy Only</option>
+                            <option value="3">Internal Policy</option>
                         </select>
                     </div>
                 </div>
-
                 <div class="panel">
-                    <div class="panel-title">🎯 Calculated Risk Rating</div>
+                    <div class="panel-title">🎯 Calculated Quantum Risk Rating</div>
                     <div class="score-display">
-                        <div id="risk-score-circle" class="score-circle">88</div>
-                        <div id="risk-score-label" style="font-size: 1.2rem; font-weight: 700; color: var(--danger); margin-bottom: 0.5rem;">CRITICAL PQC RISK</div>
-                        <p id="risk-score-desc" style="font-size: 0.85rem; color: var(--text-secondary);">
-                            High Harvest-Now-Decrypt-Later (HNDL) exposure. Immediate migration to FIPS 203 (ML-KEM-768) hybrid TLS required before 2025.
-                        </p>
-                    </div>
-
-                    <div style="margin-top: 1.5rem; background: rgba(10, 13, 20, 0.6); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
-                        <strong style="font-size: 0.85rem; color: var(--text-primary);">Recommended Action Plan:</strong>
-                        <ul style="font-size: 0.8rem; color: var(--text-secondary); padding-left: 1.2rem; margin-top: 0.5rem;">
-                            <li>Step 1: Deploy X25519 + ML-KEM-768 Hybrid TLS on edge proxies.</li>
-                            <li>Step 2: Re-issue public TLS certificates with ML-DSA signatures.</li>
-                            <li>Step 3: Run AST Refactoring on internal payment/auth APIs.</li>
-                        </ul>
+                        <div id="risk-score-circle" class="score-circle">99</div>
+                        <div id="risk-score-label" style="font-size:1.15rem;font-weight:800;color:var(--danger);margin-bottom:0.4rem;">CRITICAL PQC RISK</div>
+                        <p id="risk-score-desc" style="font-size:0.85rem;color:var(--text-secondary);max-width:440px;"></p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- TAB 6: SYSTEM ARCHITECTURE -->
+        <!-- TAB 5: ARCHITECTURE -->
         <div id="tab-architecture" class="tab-content">
-            <div class="panel" style="margin-bottom: 1.5rem;">
-                <div class="panel-title">🏗️ QuantumShield End-to-End System Architecture</div>
-                <p style="color: var(--text-secondary); font-size: 0.9rem;">
-                    QuantumShield integrates into your software development lifecycle, continuous integration pipelines, runtime cloud environments, and key management systems.
-                </p>
-            </div>
-
             <div class="flow-grid">
-                <div class="flow-step">
-                    <div class="step-number">1</div>
-                    <div class="step-title">Crypto Discovery Engine</div>
-                    <div class="step-desc">
-                        Scans Git repos, binaries, eBPF network traffic, X.509 certificates, and AWS/Azure KMS to build a Cryptographic Bill of Materials (CBOM).
-                    </div>
-                </div>
+                <div class="flow-step"><div class="step-number">1</div><h3>Crypto Discovery</h3><p style="color:var(--text-secondary);font-size:0.85rem;">Pattern &amp; AST scanning across Java, Go, Python, JS/TS, C/C++, Rust, and X.509 PEM files.</p></div>
+                <div class="flow-step"><div class="step-number">2</div><h3>CycloneDX 1.6 CBOM</h3><p style="color:var(--text-secondary);font-size:0.85rem;">Outputs machine-readable cryptographic inventory JSON for audits and SIEM pipelines.</p></div>
+                <div class="flow-step"><div class="step-number">3</div><h3>HNDL Risk Scoring</h3><p style="color:var(--text-secondary);font-size:0.85rem;">Combines severity, internet exposure, data longevity, and CNSA 2.0 compliance.</p></div>
+                <div class="flow-step"><div class="step-number">4</div><h3>Auto-Refactoring</h3><p style="color:var(--text-secondary);font-size:0.85rem;">Generates quantum-safe Hybrid (X25519+ML-KEM-768) or pure NIST PQC replacement code.</p></div>
+                <div class="flow-step"><div class="step-number">5</div><h3>Migration Playbooks</h3><p style="color:var(--text-secondary);font-size:0.85rem;">Provides exact library install commands and rollout steps per language.</p></div>
+                <div class="flow-step"><div class="step-number">6</div><h3>CI/CD Guardrails</h3><p style="color:var(--text-secondary);font-size:0.85rem;">GitHub Actions &amp; pre-commit hooks block new RSA/ECC merges automatically.</p></div>
+            </div>
+        </div>
 
-                <div class="flow-step">
-                    <div class="step-number">2</div>
-                    <div class="step-title">PQC Risk Evaluator</div>
-                    <div class="step-desc">
-                        Cross-references CBOM entries against data retention policies, threat models (HNDL), and CNSA 2.0 / PCI-DSS compliance requirements.
-                    </div>
+        <!-- TAB 6: DEPLOY LIVE FOR FREE -->
+        <div id="tab-deploy" class="tab-content">
+            <div class="two-panel">
+                <div class="panel">
+                    <div class="panel-title">🟢 Option 1: GitHub Pages (100% Free Forever, Zero Credit Card)</div>
+                    <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:0.85rem;">
+                        Already pre-configured in <code>.github/workflows/deploy-pages.yml</code>. Push your repo to GitHub and get a live HTTPS URL in 30 seconds!
+                    </p>
+                    <div class="instruction-step"><div class="step-badge">1</div><div>Push code to GitHub: <code>git add .</code> &rarr; <code>git commit -m "Full GUI"</code> &rarr; <code>git push</code></div></div>
+                    <div class="instruction-step"><div class="step-badge">2</div><div>Open your GitHub repo &rarr; <strong>Settings</strong> &rarr; <strong>Pages</strong> &rarr; Source: select <strong>GitHub Actions</strong>.</div></div>
+                    <div class="instruction-step"><div class="step-badge">3</div><div>Your live URL goes active at <code>https://&lt;your-username&gt;.github.io/quantumshield/</code>.</div></div>
                 </div>
-
-                <div class="flow-step">
-                    <div class="step-number">3</div>
-                    <div class="step-title">Migration Path Recommender</div>
-                    <div class="step-desc">
-                        Maps deprecated primitives (RSA/ECDH/ECDSA) to exact NIST 2024 FIPS 203/204 replacements or hybrid dual-crypto wrappers.
-                    </div>
-                </div>
-
-                <div class="flow-step">
-                    <div class="step-number">4</div>
-                    <div class="step-title">AST Code Refactorer</div>
-                    <div class="step-desc">
-                        Automatically generates Pull Requests using OpenRewrite / Tree-Sitter AST transforms to update legacy crypto code without breaking unit tests.
-                    </div>
-                </div>
-
-                <div class="flow-step">
-                    <div class="step-number">5</div>
-                    <div class="step-title">PKI & Cert Integration</div>
-                    <div class="step-desc">
-                        Integrates with HashiCorp Vault, cert-manager, and ACME to automatically rotate X.509 certificates to ML-DSA signed chains.
-                    </div>
-                </div>
-
-                <div class="flow-step">
-                    <div class="step-number">6</div>
-                    <div class="step-title">CI/CD Guardrails</div>
-                    <div class="step-desc">
-                        GitHub Action & OPA policies block new RSA/ECC usages from being merged into main branches.
-                    </div>
+                <div class="panel">
+                    <div class="panel-title">🟣 Option 2: Render.com Full Python Backend (Free Tier)</div>
+                    <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:0.85rem;">
+                        Already pre-configured with <code>render.yaml</code> and <code>Dockerfile</code> so the full Python <code>/api/scan</code> server runs live in the cloud.
+                    </p>
+                    <div class="instruction-step"><div class="step-badge">1</div><div>Push your repo to GitHub and sign in at <strong>render.com</strong> with GitHub (free, no card needed).</div></div>
+                    <div class="instruction-step"><div class="step-badge">2</div><div>Click <strong>New +</strong> &rarr; <strong>Blueprint</strong> (or <strong>Web Service</strong>) &rarr; select <code>Yadavmayank12/quantumshield</code>.</div></div>
+                    <div class="instruction-step"><div class="step-badge">3</div><div>Render detects <code>render.yaml</code> automatically (Start Command: <code>python -m quantumshield ui --host 0.0.0.0 --no-browser</code>) and deploys live!</div></div>
                 </div>
             </div>
         </div>
     </main>
 
+    <div id="toast" class="toast">Copied!</div>
+
     <footer>
-        QuantumShield Architecture & Reference Design • Designed for Post-Quantum Cryptography Migration (NIST FIPS 203, FIPS 204, FIPS 205)
+        QuantumShield v0.2.0 • Post-Quantum Cryptography Migration Toolkit (NIST FIPS 203, FIPS 204, FIPS 205)
     </footer>
 
     <script>
-        const sampleCodes = {
+        const SAMPLE_FILES = {
             java: {
                 filename: "PaymentProcessor.java",
-                code: `package com.enterprise.payment;
-
-import javax.crypto.Cipher;
-import java.security.KeyPair;
-import java.security.KeyPairGenerator;
-
-public class PaymentProcessor {
-    public byte[] encryptCardData(byte[] payload) throws Exception {
-        // VULNERABLE: Hardcoded RSA 2048 key generator
-        KeyPairGenerator keyGen = KeyPairGenerator.getInstance("RSA");
-        keyGen.initialize(2048);
-        KeyPair keyPair = keyGen.generateKeyPair();
-
-        // VULNERABLE: RSA/ECB/PKCS1Padding cipher instantiation
-        Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding");
-        cipher.init(Cipher.ENCRYPT_MODE, keyPair.getPublic());
-        
-        return cipher.doFinal(payload);
-    }
-}`
+                code: `package com.enterprise.payment;\n\nimport javax.crypto.Cipher;\nimport java.security.KeyPair;\nimport java.security.KeyPairGenerator;\n\npublic class PaymentProcessor {\n    public byte[] encryptCardData(byte[] payload) throws Exception {\n        // VULNERABLE: Hardcoded RSA 2048 key generator\n        KeyPairGenerator keyGen = KeyPairGenerator.getInstance("RSA");\n        keyGen.initialize(2048);\n        KeyPair keyPair = keyGen.generateKeyPair();\n\n        // VULNERABLE: RSA/ECB/PKCS1Padding cipher instantiation\n        Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding");\n        cipher.init(Cipher.ENCRYPT_MODE, keyPair.getPublic());\n        return cipher.doFinal(payload);\n    }\n}`
             },
             go: {
                 filename: "auth_service.go",
-                code: `package main
-
-import (
-	"crypto/ecdsa"
-	"crypto/elliptic"
-	"crypto/rand"
-	"crypto/tls"
-)
-
-func GenerateAuthTokenSignature(hash []byte) ([]byte, error) {
-	// VULNERABLE: ECDSA with P-256 curve (Vulnerable to Shor's algorithm)
-	privateKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	if err != nil {
-		return nil, err
-	}
-
-	r, s, err := ecdsa.Sign(rand.Reader, privateKey, hash)
-	return append(r.Bytes(), s.Bytes()...), nil
-}`
+                code: `package main\n\nimport (\n\t"crypto/ecdsa"\n\t"crypto/elliptic"\n\t"crypto/rand"\n\t"crypto/tls"\n)\n\nfunc GenerateAuthTokenSignature(hash []byte) ([]byte, error) {\n\t// VULNERABLE: ECDSA with P-256 curve (Broken by Shor's algorithm)\n\tprivateKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\t_ = tls.Config{CurvePreferences: []tls.CurveID{tls.CurveP256}}\n\tr, s, _ := ecdsa.Sign(rand.Reader, privateKey, hash)\n\treturn append(r.Bytes(), s.Bytes()...), nil\n}`
             },
             python: {
                 filename: "crypto_vault.py",
-                code: `from cryptography.hazmat.primitives.asymmetric import rsa, padding
-from cryptography.hazmat.primitives import hashes
-
-def generate_legacy_key():
-    # VULNERABLE: RSA Key generation with 2048 bits
-    private_key = rsa.generate_private_key(
-        public_exponent=65537,
-        key_size=2048
-    )
-    return private_key
-
-def sign_data(private_key, data: bytes):
-    # VULNERABLE: PKCS1v15 padding signature
-    return private_key.sign(
-        data,
-        padding.PKCS1v15(),
-        hashes.SHA256()
-    )`
+                code: `from cryptography.hazmat.primitives.asymmetric import rsa, ec, padding\nfrom cryptography.hazmat.primitives import hashes\n\ndef generate_legacy_keys():\n    # VULNERABLE: RSA-2048 & ECDSA P-256\n    private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)\n    signing_key = ec.generate_private_key(ec.SECP256R1())\n    return private_key, signing_key\n\ndef sign_data(private_key, data: bytes):\n    return private_key.sign(data, padding.PKCS1v15(), hashes.SHA256())`
+            },
+            js: {
+                filename: "token_signer.js",
+                code: `const crypto = require('crypto');\n\nfunction createLegacyKeys() {\n  // VULNERABLE: Classical RSA & ECDSA key generation\n  const rsaKeys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });\n  const ecKeys = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' });\n  return { rsaKeys, ecKeys };\n}`
+            },
+            cpp: {
+                filename: "tls_handshake.cpp",
+                code: `#include <openssl/rsa.h>\n#include <openssl/evp.h>\n\nvoid generate_legacy_key() {\n    RSA* rsa = RSA_new();\n    BIGNUM* e = BN_new();\n    RSA_generate_key_ex(rsa, 2048, e, NULL);\n    EVP_PKEY_CTX* ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_RSA, NULL);\n}`
+            },
+            pem: {
+                filename: "server_key.pem",
+                code: `-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA0Z3VS5JJcds3xfn/ygWyF8PbnGy0AHB7M...\n-----END RSA PRIVATE KEY-----`
             }
         };
 
-        const legacyCodeSample = `// Legacy Java Cipher setup
-KeyPairGenerator keyGen = KeyPairGenerator.getInstance("RSA");
-keyGen.initialize(2048);
-KeyPair keyPair = keyGen.generateKeyPair();
+        // Fallback client-side rules/refactorer (mirrors Python backend for static GitHub Pages hosting)
+        const FALLBACK_RULES = [
+            { id: "QS-JAVA-RSA-01", langs: [".java"], pattern: /KeyPairGenerator\.getInstance\s*\(\s*["']RSA["']/, algorithm: "RSA KeyPair Generator", category: "Asymmetric Encryption", severity: "CRITICAL", recommendation: "Migrate to NIST FIPS 203 (ML-KEM-768) or Hybrid X25519+ML-KEM-768." },
+            { id: "QS-JAVA-RSA-CIPHER", langs: [".java"], pattern: /Cipher\.getInstance\s*\(\s*["']RSA[/\w]*["']/, algorithm: "RSA Cipher Instantiation", category: "Asymmetric Encryption", severity: "CRITICAL", recommendation: "Migrate to NIST FIPS 203 (ML-KEM-768) + AES-256-GCM." },
+            { id: "QS-JAVA-ECDSA", langs: [".java"], pattern: /KeyPairGenerator\.getInstance\s*\(\s*["']EC["']|ECGenParameterSpec|Signature\.getInstance\s*\(\s*["']SHA\d+with(?:RSA|ECDSA)["']/, algorithm: "Java Classical ECDSA / RSA Signature", category: "Digital Signature", severity: "CRITICAL", recommendation: "Migrate to NIST FIPS 204 (ML-DSA-65) via BouncyCastle PQC." },
+            { id: "QS-JAVA-DH", langs: [".java"], pattern: /KeyAgreement\.getInstance\s*\(\s*["'](?:DH|DiffieHellman|ECDH)["']/, algorithm: "Java Classical Diffie-Hellman / ECDH", category: "Key Exchange", severity: "HIGH", recommendation: "Migrate to Hybrid X25519 + ML-KEM-768." },
+            { id: "QS-GO-ECDSA", langs: [".go"], pattern: /ecdsa\.GenerateKey|elliptic\.P256|elliptic\.P384/, algorithm: "ECDSA P-256/P-384", category: "Digital Signature", severity: "CRITICAL", recommendation: "Migrate to NIST FIPS 204 (ML-DSA-65) or Hybrid ECDSA+ML-DSA." },
+            { id: "QS-GO-RSA", langs: [".go"], pattern: /rsa\.GenerateKey|rsa\.EncryptPKCS1v15|rsa\.SignPKCS1v15|rsa\.EncryptOAEP/, algorithm: "Go Classical RSA", category: "Asymmetric Encryption", severity: "CRITICAL", recommendation: "Migrate to NIST FIPS 203 (ML-KEM-768) via Go crypto/mlkem." },
+            { id: "QS-GO-TLS-ECDH", langs: [".go"], pattern: /tls\.CurveP256|tls\.CurveP384|tls\.X25519(?!MLKEM)/, algorithm: "Classical ECDH Key Exchange", category: "Key Exchange", severity: "HIGH", recommendation: "Enable tls.X25519MLKEM768 hybrid suite (Go 1.24+)." },
+            { id: "QS-PY-HAZMAT-RSA", langs: [".py"], pattern: /rsa\.generate_private_key|padding\.PKCS1v15|Crypto\.PublicKey\.RSA|PKCS1_OAEP/, algorithm: "Python RSA / PKCS1v15", category: "Asymmetric Encryption", severity: "CRITICAL", recommendation: "Migrate to NIST FIPS 203 ML-KEM-768 via liboqs-python or pqcrypto." },
+            { id: "QS-PY-ECDSA", langs: [".py"], pattern: /ec\.generate_private_key|ec\.SECP256R1|ec\.SECP384R1|Crypto\.PublicKey\.ECC/, algorithm: "Python Classical Elliptic Curve", category: "Digital Signature", severity: "CRITICAL", recommendation: "Migrate to NIST FIPS 204 ML-DSA-65." },
+            { id: "QS-PY-DH", langs: [".py"], pattern: /dh\.generate_parameters|ec\.ECDH\(/, algorithm: "Python Classical Diffie-Hellman / ECDH", category: "Key Exchange", severity: "HIGH", recommendation: "Migrate to Hybrid X25519 + ML-KEM-768." },
+            { id: "QS-JS-CRYPTO", langs: [".js", ".ts", ".mjs", ".cjs", ".jsx", ".tsx"], pattern: /generateKeyPair(?:Sync)?\s*\(\s*["'](?:rsa|ec|dh)["']|createSign\s*\(\s*["']RSA-SHA|RSASSA-PKCS1-v1_5|RSA-OAEP/, algorithm: "Node.js / WebCrypto Classical RSA/ECDSA", category: "Asymmetric Encryption", severity: "CRITICAL", recommendation: "Migrate to @noble/post-quantum ML-KEM-768 / ML-DSA-65." },
+            { id: "QS-RUST-CRYPTO", langs: [".rs"], pattern: /RsaPrivateKey::new|RsaPublicKey|p256::ecdsa|k256::ecdsa/, algorithm: "Rust Classical RSA / ECDSA", category: "Asymmetric Encryption", severity: "CRITICAL", recommendation: "Migrate to RustCrypto ml-kem / ml-dsa crates." },
+            { id: "QS-CPP-OPENSSL-RSA", langs: [".c", ".cpp", ".cc", ".h", ".hpp"], pattern: /RSA_generate_key_ex|EVP_PKEY_RSA|EVP_PKEY_EC|DH_generate_key|EC_KEY_new_by_curve_name/, algorithm: "OpenSSL Classical Public Key", category: "Asymmetric Encryption", severity: "CRITICAL", recommendation: "Upgrade to OpenSSL 3.5+ ML-KEM / ML-DSA." },
+            { id: "QS-CERT-PEM-RSA", langs: [".pem", ".crt", ".key"], pattern: /BEGIN RSA PRIVATE KEY|BEGIN EC PRIVATE KEY|BEGIN PUBLIC KEY/, algorithm: "PEM Stored Classical Key Pair", category: "Key Management", severity: "HIGH", recommendation: "Re-issue certificate with ML-DSA-65 signature." }
+        ];
 
-Cipher cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding");
-cipher.init(Cipher.ENCRYPT_MODE, keyPair.getPublic());`;
+        const FALLBACK_REFACTOR_RULES = [
+            { pattern: /(?:KeyPairGenerator\s+\w+\s*=\s*)?KeyPairGenerator\.getInstance\s*\(\s*["']RSA["']\s*\)\s*;/g, pqc: '/* [QuantumShield] NIST FIPS 203 ML-KEM-768 */\nKeyPairGenerator keyGen = KeyPairGenerator.getInstance("ML-KEM", "BC");', hybrid: '/* [QuantumShield] Hybrid X25519 + ML-KEM-768 */\nKeyPairGenerator keyGen = KeyPairGenerator.getInstance("ML-KEM-768", "BC");', exp: 'Replaced RSA KeyPairGenerator with NIST FIPS 203 ML-KEM.' },
+            { pattern: /keyGen\.initialize\s*\(\s*(?:1024|2048|4096)\s*\)\s*;/g, pqc: 'keyGen.initialize(MLKEMParameterSpec.ml_kem_768); /* FIPS 203 */', hybrid: 'keyGen.initialize(MLKEMParameterSpec.ml_kem_768); /* Hybrid-ready */', exp: 'Updated RSA bit-length initialization to MLKEMParameterSpec.ml_kem_768.' },
+            { pattern: /(?:Cipher\s+\w+\s*=\s*)?Cipher\.getInstance\s*\(\s*["']RSA[^"']*["']\s*\)\s*;/g, pqc: '/* [QuantumShield] FIPS 203 KEM + AES-256-GCM */\nCipher cipher = Cipher.getInstance("AES/GCM/NoPadding");', hybrid: '/* [QuantumShield] Hybrid KEM + AES-256-GCM */\nCipher cipher = Cipher.getInstance("HybridKEM/KDF-HKDF/AES-256-GCM", "BC");', exp: 'Replaced RSA Cipher with quantum-safe Hybrid KEM + AES-256-GCM.' },
+            { pattern: /ecdsa\.GenerateKey\s*\(\s*elliptic\.P(?:256|384)\(\)\s*,\s*rand\.Reader\s*\)/g, pqc: '/* [QuantumShield] NIST FIPS 204 */ mldsa65.GenerateKey(rand.Reader)', hybrid: '/* [QuantumShield] Hybrid ECDSA+ML-DSA */ mldsa65.GenerateKey(rand.Reader)', exp: 'Replaced Go ECDSA P-256/P-384 with ML-DSA-65.' },
+            { pattern: /tls\.CurveP256|tls\.CurveP384|tls\.X25519(?!MLKEM)/g, pqc: 'tls.X25519MLKEM768 /* NIST FIPS 203 Hybrid */', hybrid: 'tls.X25519MLKEM768 /* Hybrid X25519+ML-KEM-768 */', exp: 'Upgraded Go TLS curve to tls.X25519MLKEM768.' },
+            { pattern: /rsa\.generate_private_key\s*\([^)]*\)/g, pqc: 'mlkem.generate_keypair("ML-KEM-768")  # [QuantumShield] NIST FIPS 203', hybrid: 'hybrid_kem.generate_keypair("X25519+ML-KEM-768")  # [QuantumShield] Hybrid', exp: 'Replaced Python Hazmat RSA with ML-KEM-768.' },
+            { pattern: /ec\.generate_private_key\s*\(\s*ec\.SECP(?:256|384)R1\(\)[^)]*\)/g, pqc: 'oqs.Signature("ML-DSA-65")  # [QuantumShield] NIST FIPS 204', hybrid: 'hybrid_sig.DualSigner(ec.SECP256R1(), "ML-DSA-65")  # [QuantumShield] Hybrid', exp: 'Replaced Python ECDSA with NIST FIPS 204 ML-DSA-65.' },
+            { pattern: /padding\.PKCS1v15\s*\(\s*\)/g, pqc: 'aes_gcm_cipher.AEAD_AES_256_GCM  # [QuantumShield] Replace PKCS1v15', hybrid: 'aes_gcm_cipher.AEAD_AES_256_GCM  # [QuantumShield] Hybrid AEAD', exp: 'Removed PKCS#1 v1.5 padding.' },
+            { pattern: /(?:crypto\.)?generateKeyPairSync\s*\(\s*["']rsa["'][^)]*\)/g, pqc: 'ml_kem768.keygen() /* [QuantumShield] @noble/post-quantum */', hybrid: 'hybridKem.keygen("X25519+ML-KEM-768") /* [QuantumShield] Hybrid */', exp: 'Replaced Node.js RSA with ML-KEM-768.' },
+            { pattern: /(?:crypto\.)?generateKeyPairSync\s*\(\s*["']ec["'][^)]*\)/g, pqc: 'ml_dsa65.keygen() /* [QuantumShield] @noble/post-quantum */', hybrid: 'hybridSig.keygen("ECDSA+ML-DSA-65") /* [QuantumShield] Hybrid */', exp: 'Replaced Node.js ECDSA with ML-DSA-65.' },
+            { pattern: /RSA_generate_key_ex\s*\([^)]*\)/g, pqc: 'EVP_PKEY_CTX_new_from_name(NULL, "ML-KEM-768", NULL) /* OpenSSL 3.5+ */', hybrid: 'EVP_PKEY_CTX_new_from_name(NULL, "X25519MLKEM768", NULL) /* Hybrid */', exp: 'Replaced OpenSSL RSA_generate_key_ex with EVP_PKEY ML-KEM-768.' },
+            { pattern: /EVP_PKEY_CTX_new_id\s*\(\s*EVP_PKEY_(?:RSA|EC)\s*,[^)]*\)/g, pqc: 'EVP_PKEY_CTX_new_from_name(NULL, "ML-KEM-768", NULL)', hybrid: 'EVP_PKEY_CTX_new_from_name(NULL, "X25519MLKEM768", NULL)', exp: 'Migrated OpenSSL EVP_PKEY_RSA/EC context to PQC.' }
+        ];
 
-        const refactoredHybrid = `// QuantumShield Refactored Code (Hybrid Mode: ECDH + ML-KEM-768)
-import org.bouncycastle.jcajce.provider.asymmetric.mlkem.*;
-import com.quantumshield.crypto.HybridKEM;
+        let backendOnline = false;
+        let lastScanResult = null;
 
-// Step 1: Initialize Hybrid Key Pair (X25519 + ML-KEM-768)
-HybridKEM hybridKem = HybridKEM.getInstance("X25519-MLKEM768");
-KeyPair keyPair = hybridKem.generateKeyPair();
+        async function checkBackend() {
+            const dot = document.getElementById('engine-dot');
+            const label = document.getElementById('engine-label');
+            try {
+                const res = await fetch('/api/health', { method: 'GET' });
+                if (res.ok) {
+                    backendOnline = true;
+                    dot.classList.add('online');
+                    label.innerText = 'Live Python Engine Connected';
+                    return;
+                }
+            } catch (e) {}
+            backendOnline = false;
+            dot.classList.remove('online');
+            label.innerText = 'Static Browser Engine (Offline/Pages)';
+        }
 
-// Step 2: Establish Quantum-Resistant Shared Secret
-Cipher cipher = Cipher.getInstance("HybridKEM/KDF-HKDF/AES-256-GCM");
-cipher.init(Cipher.ENCRYPT_MODE, keyPair.getPublic());`;
-
-        const refactoredPQC = `// QuantumShield Refactored Code (Direct NIST FIPS 203 ML-KEM-768)
-import org.bouncycastle.jcajce.provider.asymmetric.mlkem.*;
-
-// Step 1: Initialize NIST FIPS 203 ML-KEM-768 ParameterSpec
-KeyPairGenerator keyGen = KeyPairGenerator.getInstance("ML-KEM", "BC");
-keyGen.initialize(MLKEMParameterSpec.ml_kem_768);
-KeyPair keyPair = keyGen.generateKeyPair();
-
-// Step 2: Encapsulate shared secret using ML-KEM
-KEMKemEncapsulator encapsulator = KEM.getInstance("ML-KEM").newEncapsulator(keyPair.getPublic());
-KEM.Encapsulated encapsulated = encapsulator.encapsulate();`;
-
-        function switchTab(tabId) {
+        function switchTab(tabId, btn) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-            
             document.getElementById(`tab-${tabId}`).classList.add('active');
-            event.currentTarget.classList.add('active');
+            if (btn) btn.classList.add('active');
         }
 
-        function loadSampleCode() {
-            const lang = document.getElementById('sample-select').value;
-            const sample = sampleCodes[lang];
-            document.getElementById('code-filename').innerText = sample.filename;
+        function switchSubTab(subId, btn) {
+            document.querySelectorAll('.subtab-pane').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.subtab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(`subtab-${subId}`).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 2200);
+        }
+
+        function updateLineCount() {
+            const content = document.getElementById('code-editor').value;
+            const lines = content ? content.split('\n').length : 0;
+            document.getElementById('editor-line-count').innerText = `${lines} lines`;
+            document.getElementById('editor-header-name').innerText = document.getElementById('test-filename').value || 'untitled.txt';
+        }
+
+        function loadSample(lang) {
+            const sample = SAMPLE_FILES[lang];
+            if (!sample) return;
+            document.getElementById('test-filename').value = sample.filename;
             document.getElementById('code-editor').value = sample.code;
+            document.getElementById('uploaded-file-info').innerText = `Loaded sample: ${sample.filename}`;
+            updateLineCount();
+            scanUploadedFile();
         }
 
-        function runCryptoScan() {
-            const code = document.getElementById('code-editor').value;
-            const container = document.getElementById('findings-container');
-            container.innerHTML = '';
+        function clearEditor() {
+            document.getElementById('code-editor').value = '';
+            document.getElementById('uploaded-file-info').innerText = 'Test any source file or certificate for RSA, ECDSA, ECDH & Diffie-Hellman vulnerabilities';
+            updateLineCount();
+        }
 
-            let findings = [];
-
-            if (code.includes('RSA') || code.includes('rsa.')) {
-                findings.push({
-                    title: "RSA Asymmetric Cryptography Detected",
-                    severity: "CRITICAL",
-                    desc: "RSA key generation / cipher usage found. Vulnerable to Shor's algorithm on quantum computers. Replace with NIST FIPS 203 (ML-KEM-768)."
-                });
-            }
-            if (code.includes('2048')) {
-                findings.push({
-                    title: "Inadequate Key Size (2048-bit)",
-                    severity: "CRITICAL",
-                    desc: "2048-bit keys offer less than 112 bits of classical security and 0 bits of quantum security."
-                });
-            }
-            if (code.includes('ecdsa') || code.includes('P256') || code.includes('elliptic')) {
-                findings.push({
-                    title: "ECC P-256 ECDSA Digital Signature Detected",
-                    severity: "CRITICAL",
-                    desc: "Elliptic Curve cryptography is broken by quantum computers. Replace with NIST FIPS 204 (ML-DSA-6528)."
-                });
-            }
-            if (code.includes('PKCS1v15') || code.includes('PKCS1Padding')) {
-                findings.push({
-                    title: "Legacy PKCS#1 v1.5 Padding Detected",
-                    severity: "HIGH",
-                    desc: "Vulnerable to classical Bleichenbacher attacks in addition to quantum threats."
-                });
-            }
-
-            if (findings.length === 0) {
-                container.innerHTML = `<div style="color: var(--success); text-align: center; padding: 1.5rem; font-weight: 600;">✅ No quantum-vulnerable crypto primitives detected in source!</div>`;
-                document.getElementById('scan-summary').innerHTML = `Scan complete. Found <strong>0 vulnerabilities</strong>.`;
+        function readUploadedFile(file) {
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) {
+                alert('File exceeds 2 MB limit.');
                 return;
             }
-
-            document.getElementById('scan-summary').innerHTML = `Scan complete. Found <strong style="color: var(--danger);">${findings.length} vulnerable cryptographic assets</strong>.`;
-
-            findings.forEach(f => {
-                const item = document.createElement('div');
-                item.className = `vuln-item ${f.severity === 'HIGH' ? 'medium' : ''}`;
-                item.innerHTML = `
-                    <div class="vuln-item-title">
-                        <span>${f.title}</span>
-                        <span class="badge-${f.severity === 'HIGH' ? 'warning' : 'danger'}">${f.severity}</span>
-                    </div>
-                    <div class="vuln-item-desc">${f.desc}</div>
-                `;
-                container.appendChild(item);
-            });
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('test-filename').value = file.name;
+                document.getElementById('code-editor').value = e.target.result;
+                document.getElementById('uploaded-file-info').innerText = `Loaded file: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+                updateLineCount();
+                scanUploadedFile();
+            };
+            reader.readAsText(file);
         }
 
-        function exportCBOM() {
-            const cbomData = {
+        function handleFileSelect(event) {
+            readUploadedFile(event.target.files[0]);
+        }
+
+        // Drag and Drop setup
+        const dz = document.getElementById('dropzone');
+        dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+        dz.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dz.classList.remove('dragover');
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                readUploadedFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        function clientFallbackScan(filename, content, exposure, retention, mode) {
+            const extMatch = filename.match(/(\.[^.]+)$/);
+            const ext = extMatch ? extMatch[1].toLowerCase() : '';
+            const allSupported = new Set(FALLBACK_RULES.flatMap(r => r.langs));
+            const rules = allSupported.has(ext)
+                ? FALLBACK_RULES.filter(r => r.langs.includes(ext))
+                : FALLBACK_RULES.filter(r => r.id !== 'QS-CERT-PEM-RSA');
+
+            const lines = content.split('\n');
+            const findings = [];
+            lines.forEach((line, idx) => {
+                rules.forEach(rule => {
+                    if (rule.pattern.test(line)) {
+                        findings.push({
+                            file_path: filename,
+                            line_number: idx + 1,
+                            line_content: line.trim(),
+                            algorithm: rule.algorithm,
+                            category: rule.category,
+                            severity: rule.severity,
+                            recommendation: rule.recommendation,
+                            rule_id: rule.id
+                        });
+                    }
+                });
+            });
+
+            // Risk calculation
+            let risk = { overall_score: 0, risk_level: "LOW", hndl_exposure: "None", total_findings: 0, summary: "No quantum-vulnerable cryptographic assets found." };
+            if (findings.length > 0) {
+                const sevMap = { CRITICAL: 10, HIGH: 7, MEDIUM: 4, LOW: 1 };
+                const expMap = { public: 10, internal: 6, offline: 2 };
+                const retMap = { "10+": 10, "5-10": 7, "1-5": 4, "<1": 1 };
+                const maxSev = Math.max(...findings.map(f => sevMap[f.severity] || 5));
+                const score = Math.min(99, Math.round(maxSev * 3.5 + (retMap[retention] || 10) * 2.5 + (expMap[exposure] || 10) * 2.5 + 15));
+                const level = score >= 75 ? "CRITICAL" : score >= 45 ? "HIGH" : "MEDIUM";
+                risk = {
+                    overall_score: score,
+                    risk_level: level,
+                    hndl_exposure: score >= 75 ? "EXTREME - High Harvest-Now-Decrypt-Later Risk" : "MODERATE - Data longevity requires PQC planning",
+                    total_findings: findings.length,
+                    summary: `Found ${findings.length} vulnerable cryptographic usages. Highest risk level: ${level} (Score: ${score}/100).`
+                };
+            }
+
+            // Refactoring
+            let fixedCode = content;
+            let changesCount = 0;
+            const appliedFixes = [];
+            FALLBACK_REFACTOR_RULES.forEach(rule => {
+                const rep = mode === 'hybrid' ? rule.hybrid : rule.pqc;
+                const matches = [...content.matchAll(rule.pattern)];
+                matches.forEach(m => {
+                    const lineNum = content.slice(0, m.index).split('\n').length;
+                    appliedFixes.push({ line_number: lineNum, before: m[0].trim(), after: rep, explanation: rule.exp });
+                });
+                fixedCode = fixedCode.replace(rule.pattern, () => { changesCount++; return rep; });
+            });
+            appliedFixes.sort((a, b) => a.line_number - b.line_number);
+
+            const langPackages = {
+                ".py": ["pip install liboqs-python", "pip install pqcrypto"],
+                ".java": ["org.bouncycastle:bcprov-jdk18on:1.79+", "JDK 24+ native ML-KEM / ML-DSA"],
+                ".go": ["Go 1.24+ (crypto/mlkem, tls.X25519MLKEM768)", "go get github.com/cloudflare/circl"],
+                ".js": ["npm install @noble/post-quantum"],
+                ".ts": ["npm install @noble/post-quantum"],
+                ".cpp": ["OpenSSL 3.5+ or open-quantum-safe/oqs-provider"],
+                ".c": ["OpenSSL 3.5+ or open-quantum-safe/oqs-provider"],
+                ".pem": ["openssl genpkey -algorithm ML-DSA-65 -out pqc_key.pem"]
+            };
+
+            const cbom = {
                 "$schema": "http://cyclonedx.org/schema/bom-1.6.json",
                 "bomFormat": "CycloneDX",
                 "specVersion": "1.6",
                 "version": 1,
-                "metadata": {
-                    "timestamp": new Date().toISOString(),
-                    "tool": "QuantumShield Crypto Discovery Engine v1.0"
-                },
-                "components": [
-                    {
-                        "type": "cryptographic",
-                        "name": "RSA-2048",
-                        "cryptoProperties": {
-                            "assetType": "algorithm",
-                            "algorithmProperties": {
-                                "primitive": "public-key-encryption",
-                                "parameterSetIdentifier": "2048-bit",
-                                "executionEnvironment": "software"
-                            },
-                            "oid": "1.2.840.113549.1.1.1"
-                        }
-                    }
-                ]
+                "metadata": { "timestamp": new Date().toISOString(), "tool": { "name": "QuantumShield CBOM Engine", "version": "0.2.0" }, "component": { "type": "application", "name": filename } },
+                "components": findings.map(f => ({
+                    "type": "cryptographic",
+                    "name": f.algorithm,
+                    "bom-ref": `cbom-${f.rule_id}-${f.file_path}:${f.line_number}`,
+                    "evidence": { "occurrences": [{ "location": `${f.file_path}#L${f.line_number}`, "line": f.line_number, "symbol": f.line_content }] },
+                    "cryptoProperties": { "assetType": "algorithm", "algorithmProperties": { "primitive": f.category.toLowerCase().replace(/ /g, "-"), "quantumSecurityLevel": "vulnerable" } }
+                }))
             };
 
-            const blob = new Blob([JSON.stringify(cbomData, null, 2)], { type: 'application/json' });
+            return {
+                filename,
+                findings,
+                risk,
+                refactor: { fixed_code: fixedCode, changes_count: changesCount, applied_fixes: appliedFixes, mode },
+                instructions: {
+                    language: ext || "Generic",
+                    mode,
+                    mode_note: mode === 'hybrid' ? "Hybrid Mode combines classical X25519/ECDSA with NIST PQC." : "Direct NIST FIPS 203/204 PQC Mode.",
+                    packages: langPackages[ext] || ["NIST FIPS 203 (ML-KEM-768)", "NIST FIPS 204 (ML-DSA-65)"],
+                    steps: [
+                        "Install the recommended PQC package / provider shown above.",
+                        "Replace detected RSA / ECDSA / DH calls with the auto-generated Fixed Code.",
+                        "Keep AES-256 and SHA-256/SHA-384 (they remain quantum-safe).",
+                        "Run `quantumshield scan <file> --fail-on-critical` to verify zero remaining critical issues."
+                    ]
+                },
+                cbom
+            };
+        }
+
+        async function scanUploadedFile() {
+            const filename = document.getElementById('test-filename').value.trim() || 'snippet.py';
+            const content = document.getElementById('code-editor').value;
+            const exposure = document.getElementById('test-exposure').value;
+            const retention = document.getElementById('test-retention').value;
+            const mode = document.getElementById('test-mode').value;
+
+            if (!content.trim()) {
+                showToast('Please upload a file or paste code first!');
+                return;
+            }
+
+            let result = null;
+            if (backendOnline) {
+                try {
+                    const res = await fetch('/api/scan', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ filename, content, exposure, retention, compliance: 'cnsa', mode })
+                    });
+                    if (res.ok) result = await res.json();
+                } catch (e) {}
+            }
+            if (!result) {
+                result = clientFallbackScan(filename, content, exposure, retention, mode);
+            }
+
+            lastScanResult = result;
+            renderScanResult(result);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderScanResult(data) {
+            const findings = data.findings || [];
+            const risk = data.risk || {};
+            const refactor = data.refactor || {};
+            const instructions = data.instructions || {};
+
+            document.getElementById('count-vulns').innerText = findings.length;
+            document.getElementById('count-fixes').innerText = refactor.changes_count || 0;
+
+            const gauge = document.getElementById('mini-score-gauge');
+            const badge = document.getElementById('result-status-badge');
+            const title = document.getElementById('result-risk-title');
+            const desc = document.getElementById('result-risk-desc');
+
+            gauge.innerText = risk.overall_score ?? 0;
+            if (findings.length === 0) {
+                gauge.style.borderColor = 'var(--success)';
+                gauge.style.color = 'var(--success)';
+                badge.className = 'badge-success';
+                badge.innerText = 'QUANTUM SAFE';
+                title.innerText = `No Quantum Vulnerabilities Found in ${data.filename}`;
+                desc.innerText = risk.summary || 'File passed PQC discovery checks.';
+            } else if ((risk.overall_score || 0) >= 75) {
+                gauge.style.borderColor = 'var(--danger)';
+                gauge.style.color = 'var(--danger)';
+                badge.className = 'badge-danger';
+                badge.innerText = `${risk.risk_level} (${findings.length} Issues)`;
+                title.innerText = `${risk.risk_level} Quantum Exposure — Immediate Fix Needed`;
+                desc.innerText = risk.hndl_exposure || risk.summary;
+            } else {
+                gauge.style.borderColor = 'var(--warning)';
+                gauge.style.color = 'var(--warning)';
+                badge.className = 'badge-warning';
+                badge.innerText = `${risk.risk_level} (${findings.length} Issues)`;
+                title.innerText = `${risk.risk_level} Quantum Risk Detected`;
+                desc.innerText = risk.hndl_exposure || risk.summary;
+            }
+
+            // Render Vulnerabilities
+            const vulnsList = document.getElementById('vulns-list');
+            if (findings.length === 0) {
+                vulnsList.innerHTML = `<div style="text-align:center;padding:2.5rem;color:var(--success);font-weight:700;">✅ Clean! No RSA, ECDSA, ECDH, or DH patterns detected in <code>${escapeHtml(data.filename)}</code>.</div>`;
+            } else {
+                vulnsList.innerHTML = findings.map(f => `
+                    <div class="vuln-item ${f.severity === 'HIGH' ? 'high' : ''}">
+                        <div class="vuln-item-title">
+                            <span>Line ${f.line_number}: ${escapeHtml(f.algorithm)}</span>
+                            <span class="badge-${f.severity === 'HIGH' ? 'warning' : 'danger'}">${f.severity} • ${escapeHtml(f.rule_id)}</span>
+                        </div>
+                        <div class="vuln-snippet">${escapeHtml(f.line_content)}</div>
+                        <div style="font-size:0.8rem;color:var(--text-secondary);"><strong>Fix:</strong> ${escapeHtml(f.recommendation)}</div>
+                    </div>
+                `).join('');
+            }
+
+            // Render Fixed Code + Diffs
+            document.getElementById('fixed-filename-label').innerText = `fixed_${data.filename}`;
+            document.getElementById('fixed-code-output').textContent = refactor.fixed_code || '';
+            document.getElementById('fixed-summary').innerText = refactor.changes_count > 0
+                ? `Applied ${refactor.changes_count} automated quantum-safe transformation(s) (${refactor.mode} mode):`
+                : 'No legacy patterns required automated line replacement (check Instructions tab for certificate/manual guidance).';
+
+            const diffsEl = document.getElementById('applied-diffs-list');
+            const fixes = refactor.applied_fixes || [];
+            diffsEl.innerHTML = fixes.length === 0
+                ? `<div style="color:var(--text-muted);font-size:0.82rem;">No inline code diffs applied.</div>`
+                : fixes.map(fx => `
+                    <div class="diff-card">
+                        <div style="font-weight:700;color:var(--text-primary);">Line ${fx.line_number} — ${escapeHtml(fx.explanation)}</div>
+                        <div class="diff-before">- ${escapeHtml(fx.before)}</div>
+                        <div class="diff-after">+ ${escapeHtml(fx.after)}</div>
+                    </div>
+                `).join('');
+
+            // Render Step-by-Step Instructions
+            const instEl = document.getElementById('instructions-container');
+            const pkgsHtml = (instructions.packages || []).map(p => `<div class="vuln-snippet" style="color:#7dd3fc;">${escapeHtml(p)}</div>`).join('');
+            const stepsHtml = (instructions.steps || []).map((st, i) => `
+                <div class="instruction-step">
+                    <div class="step-badge">${i + 1}</div>
+                    <div>${escapeHtml(st)}</div>
+                </div>
+            `).join('');
+
+            instEl.innerHTML = `
+                <div style="margin-bottom:1rem;padding:0.85rem;border-radius:10px;background:rgba(9,13,22,0.65);border:1px solid var(--border);">
+                    <div style="font-weight:700;color:var(--accent-cyan);margin-bottom:0.25rem;">Detected Stack: ${escapeHtml(instructions.language || 'Source File')}</div>
+                    <div style="font-size:0.82rem;color:var(--text-secondary);">${escapeHtml(instructions.mode_note || '')}</div>
+                </div>
+                <div style="font-weight:700;font-size:0.86rem;margin-bottom:0.4rem;">📦 Required PQC Libraries / Providers:</div>
+                ${pkgsHtml}
+                <div style="font-weight:700;font-size:0.86rem;margin:0.85rem 0 0.5rem;">🛠️ Step-by-Step Migration Instructions:</div>
+                ${stepsHtml}
+            `;
+
+            // Render CBOM
+            document.getElementById('cbom-preview').textContent = JSON.stringify(data.cbom || {}, null, 2);
+        }
+
+        function copyFixedCode() {
+            if (!lastScanResult || !lastScanResult.refactor) return;
+            navigator.clipboard.writeText(lastScanResult.refactor.fixed_code);
+            showToast('✅ Fixed code copied to clipboard!');
+        }
+
+        function downloadFixedFile() {
+            if (!lastScanResult || !lastScanResult.refactor) {
+                showToast('Scan a file first!');
+                return;
+            }
+            const blob = new Blob([lastScanResult.refactor.fixed_code], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'quantumshield_cbom.json';
+            a.download = `fixed_${lastScanResult.filename}`;
             a.click();
+            URL.revokeObjectURL(url);
         }
 
-        function updateRefactorOutput() {
-            const mode = document.getElementById('refactor-mode').value;
-            document.getElementById('legacy-code-view').innerText = legacyCodeSample;
-            document.getElementById('refactored-code-view').innerText = mode === 'hybrid' ? refactoredHybrid : refactoredPQC;
+        function downloadCBOM() {
+            if (!lastScanResult || !lastScanResult.cbom) {
+                showToast('Scan a file first!');
+                return;
+            }
+            const blob = new Blob([JSON.stringify(lastScanResult.cbom, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${lastScanResult.filename}.cbom.json`;
+            a.click();
+            URL.revokeObjectURL(url);
         }
 
         function calcRiskScore() {
-            const alg = parseInt(document.getElementById('risk-alg').value);
-            const retention = parseInt(document.getElementById('risk-retention').value);
-            const exposure = parseInt(document.getElementById('risk-exposure').value);
-            const compliance = parseInt(document.getElementById('risk-compliance').value);
-
-            const totalScore = Math.min(99, Math.round((alg * 3.5) + (retention * 2.5) + (exposure * 2.5) + (compliance * 1.5)));
+            const alg = parseInt(document.getElementById('risk-alg').value, 10);
+            const retention = parseInt(document.getElementById('risk-retention').value, 10);
+            const exposure = parseInt(document.getElementById('risk-exposure').value, 10);
+            const compliance = parseInt(document.getElementById('risk-compliance').value, 10);
+            const score = alg === 0 ? 0 : Math.min(99, Math.round(alg * 3.5 + retention * 2.5 + exposure * 2.5 + compliance * 1.5));
 
             const circle = document.getElementById('risk-score-circle');
             const label = document.getElementById('risk-score-label');
             const desc = document.getElementById('risk-score-desc');
+            circle.innerText = score;
 
-            circle.innerText = totalScore;
-
-            if (totalScore >= 75) {
-                circle.style.borderColor = 'var(--danger)';
-                circle.style.color = 'var(--danger)';
-                circle.style.boxShadow = '0 0 20px rgba(255, 75, 75, 0.4)';
-                label.innerText = 'CRITICAL PQC RISK';
-                label.style.color = 'var(--danger)';
-                desc.innerText = 'Immediate Harvest-Now-Decrypt-Later vulnerability. High retention public asset requiring rapid hybrid PQC migration.';
-            } else if (totalScore >= 45) {
-                circle.style.borderColor = 'var(--warning)';
-                circle.style.color = 'var(--warning)';
-                circle.style.boxShadow = '0 0 20px rgba(255, 183, 3, 0.4)';
-                label.innerText = 'HIGH / MEDIUM RISK';
-                label.style.color = 'var(--warning)';
-                desc.innerText = 'Vulnerable legacy primitive detected. Schedule migration within the 2025-2026 development roadmap.';
+            if (score >= 75) {
+                circle.style.borderColor = 'var(--danger)'; circle.style.color = 'var(--danger)';
+                label.innerText = 'CRITICAL PQC RISK'; label.style.color = 'var(--danger)';
+                desc.innerText = 'Extreme Harvest-Now-Decrypt-Later exposure. Immediate migration to Hybrid X25519 + ML-KEM-768 / ML-DSA-65 required.';
+            } else if (score >= 45) {
+                circle.style.borderColor = 'var(--warning)'; circle.style.color = 'var(--warning)';
+                label.innerText = 'HIGH / MEDIUM RISK'; label.style.color = 'var(--warning)';
+                desc.innerText = 'Vulnerable primitive detected. Schedule PQC migration in your active roadmap.';
             } else {
-                circle.style.borderColor = 'var(--success)';
-                circle.style.color = 'var(--success)';
-                circle.style.boxShadow = '0 0 20px rgba(0, 230, 118, 0.4)';
-                label.innerText = 'LOW RISK / QUANTUM SAFE';
-                label.style.color = 'var(--success)';
-                desc.innerText = 'Asset is either short-lived, internal, or utilizes quantum-resistant AES-256 / PQC primitives.';
+                circle.style.borderColor = 'var(--success)'; circle.style.color = 'var(--success)';
+                label.innerText = 'LOW RISK / QUANTUM SAFE'; label.style.color = 'var(--success)';
+                desc.innerText = 'Asset is short-lived, offline, or already uses quantum-safe primitives.';
             }
         }
 
-        // Init
-        window.onload = function() {
-            loadSampleCode();
-            updateRefactorOutput();
+        window.onload = async function() {
+            await checkBackend();
+            loadSample('java');
             calcRiskScore();
         };
     </script>

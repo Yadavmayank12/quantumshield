@@ -1,0 +1,284 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-08-07T07:43:29.094542+00:00",
+    "tool": {
+      "vendor": "QuantumShield Project",
+      "name": "QuantumShield CBOM Engine",
+      "version": "0.1.0"
+    },
+    "component": {
+      "type": "application",
+      "name": "spring-security"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic",
+      "name": "RSA KeyPair Generator",
+      "bom-ref": "cbom-QS-JAVA-RSA-01-config\\src\\test\\java\\org\\springframework\\security\\config\\annotation\\web\\configurers\\oauth2\\client\\OidcLogoutConfigurerTests.java:603",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config\\src\\test\\java\\org\\springframework\\security\\config\\annotation\\web\\configurers\\oauth2\\client\\OidcLogoutConfigurerTests.java#L603",
+            "line": 603,
+            "offset": 0,
+            "symbol": "KeyPair pair = KeyPairGenerator.getInstance(\"RSA\").generateKeyPair();"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "asymmetric-encryption",
+          "parameterSetIdentifier": "RSA KeyPair Generator",
+          "executionEnvironment": "software",
+          "quantumSecurityLevel": "vulnerable"
+        }
+      }
+    },
+    {
+      "type": "cryptographic",
+      "name": "RSA KeyPair Generator",
+      "bom-ref": "cbom-QS-JAVA-RSA-01-config\\src\\test\\java\\org\\springframework\\security\\config\\web\\server\\OidcLogoutSpecTests.java:724",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config\\src\\test\\java\\org\\springframework\\security\\config\\web\\server\\OidcLogoutSpecTests.java#L724",
+            "line": 724,
+            "offset": 0,
+            "symbol": "KeyPair pair = KeyPairGenerator.getInstance(\"RSA\").generateKeyPair();"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "asymmetric-encryption",
+          "parameterSetIdentifier": "RSA KeyPair Generator",
+          "executionEnvironment": "software",
+          "quantumSecurityLevel": "vulnerable"
+        }
+      }
+    },
+    {
+      "type": "cryptographic",
+      "name": "RSA KeyPair Generator",
+      "bom-ref": "cbom-QS-JAVA-RSA-01-crypto\\src\\main\\java\\org\\springframework\\security\\crypto\\encrypt\\RsaKeyHelper.java:156",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto\\src\\main\\java\\org\\springframework\\security\\crypto\\encrypt\\RsaKeyHelper.java#L156",
+            "line": 156,
+            "offset": 0,
+            "symbol": "final KeyPairGenerator keyGen = KeyPairGenerator.getInstance(\"RSA\");"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "asymmetric-encryption",
+          "parameterSetIdentifier": "RSA KeyPair Generator",
+          "executionEnvironment": "software",
+          "quantumSecurityLevel": "vulnerable"
+        }
+      }
+    },
+    {
+      "type": "cryptographic",
+      "name": "PEM Stored Classical Key Pair",
+      "bom-ref": "cbom-QS-CERT-PEM-RSA-crypto\\src\\test\\resources\\bad.pem:1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto\\src\\test\\resources\\bad.pem#L1",
+            "line": 1,
+            "offset": 0,
+            "symbol": "-----BEGIN RSA PRIVATE KEY-----"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-management",
+          "parameterSetIdentifier": "PEM Stored Classical Key Pair",
+          "executionEnvironment": "software",
+          "quantumSecurityLevel": "vulnerable"
+        }
+      }
+    },
+    {
+      "type": "cryptographic",
+      "name": "PEM Stored Classical Key Pair",
+      "bom-ref": "cbom-QS-CERT-PEM-RSA-crypto\\src\\test\\resources\\fake.pem:1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto\\src\\test\\resources\\fake.pem#L1",
+            "line": 1,
+            "offset": 0,
+            "symbol": "-----BEGIN RSA PRIVATE KEY-----"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-management",
+          "parameterSetIdentifier": "PEM Stored Classical Key Pair",
+          "executionEnvironment": "software",
+          "quantumSecurityLevel": "vulnerable"
+        }
+      }
+    },
+    {
+      "type": "cryptographic",
+      "name": "PEM Stored Classical Key Pair",
+      "bom-ref": "cbom-QS-CERT-PEM-RSA-crypto\\src\\test\\resources\\spacey.pem:1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "crypto\\src\\test\\resources\\spacey.pem#L1",
+            "line": 1,
+            "offset": 0,
+            "symbol": "-----BEGIN RSA PRIVATE KEY-----"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-management",
+          "parameterSetIdentifier": "PEM Stored Classical Key Pair",
+          "executionEnvironment": "software",
+          "quantumSecurityLevel": "vulnerable"
+        }
+      }
+    },
+    {
+      "type": "cryptographic",
+      "name": "RSA KeyPair Generator",
+      "bom-ref": "cbom-QS-JAVA-RSA-01-oauth2\\oauth2-authorization-server\\src\\test\\java\\org\\springframework\\security\\oauth2\\server\\authorization\\util\\X509CertificateUtils.java:75",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "oauth2\\oauth2-authorization-server\\src\\test\\java\\org\\springframework\\security\\oauth2\\server\\authorization\\util\\X509CertificateUtils.java#L75",
+            "line": 75,
+            "offset": 0,
+            "symbol": "KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\", BC_PROVIDER);"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "asymmetric-encryption",
+          "parameterSetIdentifier": "RSA KeyPair Generator",
+          "executionEnvironment": "software",
+          "quantumSecurityLevel": "vulnerable"
+        }
+      }
+    },
+    {
+      "type": "cryptographic",
+      "name": "RSA KeyPair Generator",
+      "bom-ref": "cbom-QS-JAVA-RSA-01-oauth2\\oauth2-client\\src\\test\\java\\org\\springframework\\security\\oauth2\\client\\endpoint\\NimbusJwtClientAuthenticationParametersConverterTests.java:266",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "oauth2\\oauth2-client\\src\\test\\java\\org\\springframework\\security\\oauth2\\client\\endpoint\\NimbusJwtClientAuthenticationParametersConverterTests.java#L266",
+            "line": 266,
+            "offset": 0,
+            "symbol": "KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "asymmetric-encryption",
+          "parameterSetIdentifier": "RSA KeyPair Generator",
+          "executionEnvironment": "software",
+          "quantumSecurityLevel": "vulnerable"
+        }
+      }
+    },
+    {
+      "type": "cryptographic",
+      "name": "RSA KeyPair Generator",
+      "bom-ref": "cbom-QS-JAVA-RSA-01-oauth2\\oauth2-jose\\src\\test\\java\\org\\springframework\\security\\oauth2\\jose\\TestJwks.java:42",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "oauth2\\oauth2-jose\\src\\test\\java\\org\\springframework\\security\\oauth2\\jose\\TestJwks.java#L42",
+            "line": 42,
+            "offset": 0,
+            "symbol": "rsaKeyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "asymmetric-encryption",
+          "parameterSetIdentifier": "RSA KeyPair Generator",
+          "executionEnvironment": "software",
+          "quantumSecurityLevel": "vulnerable"
+        }
+      }
+    },
+    {
+      "type": "cryptographic",
+      "name": "RSA KeyPair Generator",
+      "bom-ref": "cbom-QS-JAVA-RSA-01-oauth2\\oauth2-jose\\src\\test\\java\\org\\springframework\\security\\oauth2\\jose\\X509CertificateUtils.java:76",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "oauth2\\oauth2-jose\\src\\test\\java\\org\\springframework\\security\\oauth2\\jose\\X509CertificateUtils.java#L76",
+            "line": 76,
+            "offset": 0,
+            "symbol": "KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\", BC_PROVIDER);"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "asymmetric-encryption",
+          "parameterSetIdentifier": "RSA KeyPair Generator",
+          "executionEnvironment": "software",
+          "quantumSecurityLevel": "vulnerable"
+        }
+      }
+    },
+    {
+      "type": "cryptographic",
+      "name": "RSA KeyPair Generator",
+      "bom-ref": "cbom-QS-JAVA-RSA-01-oauth2\\oauth2-jose\\src\\test\\java\\org\\springframework\\security\\oauth2\\jwt\\NimbusJwtEncoderDecoderTests.java:72",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "oauth2\\oauth2-jose\\src\\test\\java\\org\\springframework\\security\\oauth2\\jwt\\NimbusJwtEncoderDecoderTests.java#L72",
+            "line": 72,
+            "offset": 0,
+            "symbol": "KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");"
+          }
+        ]
+      },
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "asymmetric-encryption",
+          "parameterSetIdentifier": "RSA KeyPair Generator",
+          "executionEnvironment": "software",
+          "quantumSecurityLevel": "vulnerable"
+        }
+      }
+    }
+  ]
+}

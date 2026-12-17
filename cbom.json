@@ -4,7 +4,7 @@
   "specVersion": "1.6",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-08-05T03:08:35.075314+00:00",
+    "timestamp": "2026-08-07T07:16:16.420047+00:00",
     "tool": {
       "vendor": "QuantumShield Project",
       "name": "QuantumShield CBOM Engine",
@@ -12,7 +12,7 @@
     },
     "component": {
       "type": "application",
-      "name": "quantumshield"
+      "name": "src"
     }
   },
   "components": []

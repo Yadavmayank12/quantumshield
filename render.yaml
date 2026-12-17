@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: quantumshield
+    runtime: python
+    plan: free
+    buildCommand: pip install -e .
+    startCommand: python -m quantumshield ui --host 0.0.0.0 --no-browser
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
